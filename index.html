@@ -27,7 +27,8 @@
     .letters-label{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#818ba3;margin:0 0 11px}
     .letters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
     .letters button{border:1px solid #e4e8f1;background:white;color:#53617f;border-radius:9px;min-width:34px;padding:8px 9px;font-weight:700;font-size:.86rem}
-    .letters button:hover,.letters button.active{background:#eaf0ff;border-color:#b9c8ff;color:#2c469d}
+    .letters button:hover:not(:disabled),.letters button.active{background:#eaf0ff;border-color:#b9c8ff;color:#2c469d}
+    .letters button:disabled{opacity:.35;cursor:not-allowed;background:#f7f8fb}
     .section-title{display:flex;align-items:center;gap:12px;margin:25px 0 12px;color:#78839e;font-size:.76rem;font-weight:850;letter-spacing:.14em}
     .section-title:after{content:"";height:1px;background:#e8ebf3;flex:1}
     .results-summary{font-size:.83rem;color:#7a849c;margin:-10px 2px 14px;min-height:1.2em}\n    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -116,6 +117,7 @@
 
     function renderLetters() {
       letters.replaceChildren();
+      const availableLetters = new Set(sortedWords().map(item => normalize(item.word[0] || "").toUpperCase()));
       const choices = [{label:"Tout",value:""}, ...alphabet.map(letter => ({label:letter,value:letter}))];
       choices.forEach(choice => {
         const button = document.createElement("button");
@@ -123,6 +125,8 @@
         button.textContent = choice.label;
         button.classList.toggle("active", activeLetter === choice.value);
         button.setAttribute("aria-pressed", String(activeLetter === choice.value));
+        button.disabled = Boolean(choice.value) && !availableLetters.has(choice.value);
+        button.title = button.disabled ? "Aucun mot pour cette lettre pour le moment" : "Afficher les mots en " + (choice.value || "toutes lettres");
         button.addEventListener("click", () => { activeLetter = choice.value; currentPage = 1; render(); });
         letters.append(button);
       });
@@ -160,6 +164,15 @@
           ? "Essaie une autre recherche ou sélectionne une autre lettre."
           : "Il n’y a pas encore de mots. Quand tu me donneras ta liste et tes définitions, je les ajouterai ici et ils seront classés automatiquement.";
         empty.append(icon,title,message);
+        if (vocabulary.length && (search.value.trim() || activeLetter)) {
+          const reset = document.createElement("button");
+          reset.type = "button";
+          reset.className = "page-btn";
+          reset.style.marginTop = "16px";
+          reset.textContent = "Effacer les filtres";
+          reset.addEventListener("click", () => { search.value = ""; activeLetter = ""; currentPage = 1; render(); });
+          empty.append(reset);
+        }
         results.append(empty);
       } else {
         const start = (currentPage - 1) * PAGE_SIZE;
