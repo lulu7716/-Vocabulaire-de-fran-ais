@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Mon vocabulaire de français</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20243a;background:#f7f8fc;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}
+    header{padding:42px 22px 34px;background:linear-gradient(135deg,#18254b,#394c85);color:white}
+    .wrap{width:min(980px,100% - 36px);margin:auto}
+    .eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#c5d2ff;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0}
+    header p{color:#e0e6ff;margin:0;max-width:620px;line-height:1.6}
+    main{padding:28px 0 60px}
+    .searchbox{display:flex;align-items:center;gap:12px;background:white;border:1px solid #e4e7f0;border-radius:16px;padding:13px 16px;box-shadow:0 8px 26px #1c28500b}
+    .searchbox span{font-size:1.2rem;color:#77809b}
+    input{border:0;outline:0;width:100%;font:inherit;font-size:1rem;color:#20243a;background:transparent}
+    .hint{font-size:.88rem;color:#737b93;margin:12px 2px 22px}
+    .letters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px}
+    .letters button{border:1px solid #e1e5ef;background:white;color:#435078;border-radius:9px;min-width:34px;padding:8px 9px;font-weight:650;cursor:pointer}
+    .letters button:hover,.letters button.active{background:#e9edff;border-color:#aab8f5;color:#263d92}
+    .section-title{display:flex;align-items:center;gap:12px;margin:26px 0 12px;color:#66708c;font-size:.8rem;font-weight:800;letter-spacing:.12em}
+    .section-title:after{content:"";height:1px;background:#e2e6ef;flex:1}
+    .word-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+    .word{border:1px solid #e5e8f1;background:white;border-radius:12px;padding:15px 16px;text-align:left;cursor:pointer;color:inherit;transition:.15s}
+    .word:hover{border-color:#b7c3f5;transform:translateY(-1px);box-shadow:0 7px 18px #1c28500b}
+    .word strong{display:block;font-size:1rem;margin-bottom:4px}
+    .word small{color:#78819a}
+    .empty{background:white;border:1px dashed #cfd5e4;border-radius:16px;padding:28px;text-align:center;color:#69728a;line-height:1.6}
+    .empty strong{display:block;color:#303956;font-size:1.05rem;margin-bottom:6px}
+    .definition{display:none;margin-top:18px;padding:20px 22px;background:#eef1ff;border:1px solid #dce2ff;border-radius:14px;line-height:1.65}
+    .definition.show{display:block}.definition h2{margin:0 0 6px;font-size:1.25rem;color:#273b88}.definition p{margin:0;color:#3e4969}
+    footer{text-align:center;color:#8a91a5;font-size:.82rem;padding:0 18px 28px}
+    @media(max-width:540px){header{padding-top:32px}.wrap{width:min(100% - 28px,980px)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Répertoire de français</div>
+      <h1>Mon vocabulaire</h1>
+      <p>Tous les mots à connaître, rangés par ordre alphabétique. Recherche un mot ou sélectionne une lettre pour le retrouver facilement.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot…" autocomplete="off"></label>
+    <p class="hint" id="count">Le dictionnaire sera complété avec les mots et définitions que tu fourniras.</p>
+    <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
+    <section id="results" aria-live="polite">
+      <div class="empty"><strong>Ton répertoire est prêt !</strong>Il n’y a pas encore de mots. Tu pourras me transmettre ta liste et tes définitions : je les ajouterai et les classerai automatiquement.</div>
+    </section>
+    <section class="definition" id="definition" aria-live="polite">
+      <h2 id="definition-word"></h2><p id="definition-text"></p>
+    </section>
+  </main>
+  <footer>Un répertoire simple pour apprendre et retrouver les mots de français.</footer>
+  <script>
+    // Les mots et leurs définitions seront ajoutés ici.
+    const vocabulary = [
+      // Exemple de format : { word: "abécédaire", definition: "Livre qui présente les lettres de l’alphabet." }
+    ];
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const search = document.querySelector("#search");
+    const letters = document.querySelector("#letters");
+    const results = document.querySelector("#results");
+    const count = document.querySelector("#count");
+    const definition = document.querySelector("#definition");
+    let activeLetter = "";
+
+    const sortedWords = () => [...vocabulary].sort((a,b) =>
+      a.word.localeCompare(b.word, "fr", { sensitivity: "base" })
+    );
+
+    function renderLetters() {
+      letters.innerHTML = "";
+      const all = document.createElement("button");
+      all.textContent = "Tout";
+      all.className = activeLetter === "" ? "active" : "";
+      all.addEventListener("click", () => { activeLetter = ""; render(); });
+      letters.append(all);
+      alphabet.forEach(letter => {
+        const button = document.createElement("button");
+        button.textContent = letter;
+        button.className = activeLetter === letter ? "active" : "";
+        button.addEventListener("click", () => { activeLetter = letter; render(); });
+        letters.append(button);
+      });
+    }
+
+    function showDefinition(item) {
+      document.querySelector("#definition-word").textContent = item.word;
+      document.querySelector("#definition-text").textContent = item.definition;
+      definition.classList.add("show");
+      definition.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function render() {
+      renderLetters();
+      const query = search.value.trim().toLocaleLowerCase("fr");
+      const filtered = sortedWords().filter(item =>
+        (!activeLetter || item.word[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase() === activeLetter) &&
+        (!query || item.word.toLocaleLowerCase("fr").includes(query) || item.definition.toLocaleLowerCase("fr").includes(query))
+      );
+      count.textContent = vocabulary.length + (vocabulary.length > 1 ? " mots dans le répertoire." : " mot dans le répertoire.");
+      results.innerHTML = "";
+      definition.classList.remove("show");
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = "<strong>Aucun mot trouvé</strong>Essaie une autre recherche ou choisis une autre lettre.";
+        results.append(empty);
+        return;
+      }
+      const groups = {};
+      filtered.forEach(item => {
+        const key = item.word[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+        (groups[key] ||= []).push(item);
+      });
+      Object.keys(groups).sort().forEach(letter => {
+        const heading = document.createElement("h2");
+        heading.className = "section-title";
+        heading.textContent = letter;
+        results.append(heading);
+        const list = document.createElement("div");
+        list.className = "word-list";
+        groups[letter].forEach(item => {
+          const button = document.createElement("button");
+          button.className = "word";
+          const title = document.createElement("strong");
+          title.textContent = item.word;
+          const subtitle = document.createElement("small");
+          subtitle.textContent = "Afficher la définition";
+          button.append(title, subtitle);
+          button.addEventListener("click", () => showDefinition(item));
+          list.append(button);
+        });
+        results.append(list);
+      });
+    }
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
