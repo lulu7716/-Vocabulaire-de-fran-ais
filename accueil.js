@@ -54,7 +54,4 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !intro.hidden) closeIntro();
   });
-
-    });
-  });
 })();
