@@ -102,10 +102,10 @@
       questions: [
         {
           type: "radio",
-          question: "Quand elle est arrivée, nous ___ déjà ___. (partir)",
+          question: "Quand le train est arrivé, les voyageurs ___ déjà ___. (partir)",
           choices: ["sommes / partis", "avions / parti", "étions / partis"],
           answer: [2],
-          explanation: "Partir se conjugue avec être : nous étions déjà partis."
+          explanation: "Partir se conjugue avec être : les voyageurs étaient déjà partis. Le participe passé s’accorde avec le sujet."
         },
         {
           type: "checkbox",
