@@ -54,7 +54,17 @@
     @media(max-width:600px){header{padding:48px 18px 58px}.topbar-inner{width:calc(100% - 32px)}main{width:calc(100% - 24px)}.panel{padding:17px;border-radius:16px}.word-list{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column;gap:9px}.pagination{gap:7px}.page-btn{padding:10px}.page-btn .btn-label{display:none}}
 
     /* Thème Minions : jaune soleil, bleu salopette et détails rigolos */
-    :root{color:#24304a;background:#fffbea;--navy:#173b70;--blue:#1769aa;--muted:#77745f;--line:#f0df9b}
+    :root{color:#24304a;background:#fff0a6;--navy:#173b70;--blue:#1769aa;--muted:#77745f;--line:#f0df9b}
+    body{background:
+      radial-gradient(ellipse at 12% 18%,#ffe04b 0 7%,transparent 7.5%),
+      radial-gradient(ellipse at 88% 42%,#ffd83d 0 6%,transparent 6.5%),
+      radial-gradient(ellipse at 8% 82%,#fff8d6 0 8%,transparent 8.5%),
+      linear-gradient(135deg,#fff3b7 0%,#ffe36b 48%,#fff0a6 100%);
+      background-attachment:fixed}
+    main{isolation:isolate}
+    main:before,main:after{content:"🍌";position:fixed;z-index:-1;font-size:clamp(2rem,5vw,4rem);opacity:.28;pointer-events:none}
+    main:before{left:3vw;top:38vh;transform:rotate(-25deg)}
+    main:after{right:4vw;bottom:10vh;transform:rotate(22deg)}
     .topbar{background:#173b70;color:#fff8cf;border-bottom:5px solid #ffd629}
     .brand span{color:#ffd629}.toplink{color:#fff3b0}
     header{background:radial-gradient(circle at 82% 18%,#ffe76c 0,transparent 26%),linear-gradient(125deg,#ffd629,#ffed83 55%,#f6c51a);color:#173b70}
