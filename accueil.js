@@ -5,49 +5,47 @@
   const skipButton = document.querySelector("#welcome-skip");
   const dictionaryTitle = document.querySelector("#dictionary-title");
 
-  if (!intro || !skipButton) return;
+  if (!intro) return;
 
-  let closeTimer;
+  let closeTimer = null;
+
   const closeIntro = () => {
     if (intro.hidden) return;
     intro.hidden = true;
     document.body.classList.remove("intro-open");
-    if (dictionaryTitle) dictionaryTitle.focus({ preventScroll: true });
-    if (closeTimer) window.clearTimeout(closeTimer);
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    // Le focus est un confort supplémentaire : il ne doit jamais empêcher
+    // la fermeture de l'introduction sur un navigateur moins compatible.
+    try {
+      if (dictionaryTitle) dictionaryTitle.focus({ preventScroll: true });
+    } catch (_) {
+      if (dictionaryTitle) dictionaryTitle.focus();
+    }
   };
 
+  // Le minuteur est installé immédiatement pour éviter qu'une erreur de
+  // focus ou d'accessibilité laisse l'écran d'introduction bloqué.
   document.body.classList.add("intro-open");
-  skipButton.focus({ preventScroll: true });
-  closeTimer = window.setTimeout(closeIntro, 4800);
+  closeTimer = window.setTimeout(closeIntro, 4500);
 
-  skipButton.addEventListener("click", closeIntro);
+  if (skipButton) {
+    skipButton.addEventListener("click", closeIntro);
+  }
+
+  // Les liens internes gardent leur navigation native (#dictionnaire).
+  // On ferme seulement l'introduction : le navigateur fait le défilement.
   intro.addEventListener("click", event => {
     const link = event.target.closest("a[data-enter]");
-    if (!link) return;
-    const destination = link.getAttribute("href") || "";
-    if (destination.startsWith("#")) {
-      event.preventDefault();
-      closeIntro();
-      const target = document.querySelector(destination);
-      if (target) target.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-    }
+    if (link) closeIntro();
   });
 
   intro.addEventListener("keydown", event => {
-    if (event.key !== "Tab") return;
-    const focusable = [...intro.querySelectorAll('a[href], button:not([disabled])')];
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    if (event.key === "Escape" && !intro.hidden) {
       event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+      closeIntro();
     }
   });
 
