@@ -1,0 +1,113 @@
+name: Surveillance du site de vocabulaire
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+      - "conjugaison.html"
+      - "redaction.html"
+      - "vocabulaire.js"
+      - "exercices-conjugaison.js"
+      - ".github/workflows/surveillance-site.yml"
+  schedule:
+    - cron: "0 17 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: surveillance-site
+  cancel-in-progress: true
+
+jobs:
+  verification:
+    name: Vérifier les pages et les scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Vérifier les pages, les liens et la sécurité de base
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import sys
+
+          ROOT = Path(".")
+          pages = ["index.html", "conjugaison.html", "redaction.html"]
+          scripts = ["vocabulaire.js", "exercices-conjugaison.js"]
+          errors = []
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.links = []
+                  self.csp = False
+                  self.referrer = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                  if tag == "a" and attrs.get("href"):
+                      self.links.append(attrs["href"])
+                  if tag in ("script", "img", "link") and attrs.get("src"):
+                      self.links.append(attrs["src"])
+                  if attrs.get("http-equiv", "").lower() == "content-security-policy":
+                      self.csp = True
+                  if tag == "meta" and attrs.get("name", "").lower() == "referrer":
+                      self.referrer = True
+
+          for page in pages:
+              file = ROOT / page
+              if not file.is_file():
+                  errors.append(f"Fichier manquant : {page}")
+                  continue
+              source = file.read_text(encoding="utf-8")
+              audit = Audit()
+              audit.feed(source)
+              duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
+              if duplicates:
+                  errors.append(f"{page} : identifiants HTML en double : {', '.join(duplicates)}")
+              if not audit.csp:
+                  errors.append(f"{page} : en-tête CSP absent")
+              if not audit.referrer:
+                  errors.append(f"{page} : règle referrer absente")
+              for link in audit.links:
+                  parsed = urlsplit(link)
+                  if parsed.scheme or parsed.netloc or link.startswith(("data:", "mailto:", "tel:", "javascript:")):
+                      continue
+                  target_name = unquote(parsed.path)
+                  target = (file.parent / target_name).resolve() if target_name else file.resolve()
+                  if target_name and not target.is_file():
+                      errors.append(f"{page} : fichier lié introuvable : {link}")
+                      continue
+                  if parsed.fragment and target.is_file() and target.suffix.lower() in (".html", ".htm"):
+                      try:
+                          target_source = target.read_text(encoding="utf-8")
+                          target_audit = Audit()
+                          target_audit.feed(target_source)
+                          if unquote(parsed.fragment) not in target_audit.ids:
+                              errors.append(f"{page} : ancre introuvable : {link}")
+                      except OSError:
+                          errors.append(f"{page} : impossible de lire la cible : {link}")
+              print(f"OK : {page} ({len(audit.ids)} identifiants vérifiés)")
+
+          for script in scripts:
+              if not (ROOT / script).is_file():
+                  errors.append(f"Script manquant : {script}")
+              else:
+                  print(f"OK : {script} présent")
+
+          if errors:
+              print("\\n".join("ERREUR : " + error for error in errors))
+              sys.exit(1)
+          print("Audit HTML terminé : aucun problème détecté.")
+          PY
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          node --check vocabulaire.js
+          node --check exercices-conjugaison.js
