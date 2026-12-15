@@ -4,10 +4,8 @@
   const intro = document.querySelector("#welcome-intro");
   const skipButton = document.querySelector("#welcome-skip");
   const dictionaryTitle = document.querySelector("#dictionary-title");
-  const tutorial = document.querySelector("#tutoriel");
-  const tutorialButtons = document.querySelectorAll("[data-tutorial-toggle]");
 
-  if (!intro || !skipButton || !tutorial) return;
+  if (!intro || !skipButton) return;
 
   let closeTimer;
   const closeIntro = () => {
@@ -57,15 +55,6 @@
     if (event.key === "Escape" && !intro.hidden) closeIntro();
   });
 
-  tutorialButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const opening = tutorial.hidden;
-      tutorial.hidden = !opening;
-      tutorialButtons.forEach(control => control.setAttribute("aria-expanded", String(opening)));
-      if (opening) tutorial.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
     });
   });
 })();
