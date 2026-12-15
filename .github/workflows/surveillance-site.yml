@@ -8,7 +8,7 @@ on:
       - "conjugaison.html"
       - "redaction.html"
       - "vocabulaire.js"
-      - "exercices-conjugaison.js"
+      - "exercices.js"
       - ".github/workflows/surveillance-site.yml"
   schedule:
     - cron: "0 17 * * *"
@@ -38,7 +38,7 @@ jobs:
 
           ROOT = Path(".")
           pages = ["index.html", "conjugaison.html", "redaction.html"]
-          scripts = ["vocabulaire.js", "exercices-conjugaison.js"]
+          scripts = ["vocabulaire.js", "exercices.js"]
           errors = []
 
           class Audit(HTMLParser):
@@ -110,4 +110,4 @@ jobs:
       - name: Vérifier la syntaxe JavaScript
         run: |
           node --check vocabulaire.js
-          node --check exercices-conjugaison.js
+          node --check exercices.js
