@@ -32,7 +32,23 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 @media(max-width:620px){.toc{grid-template-columns:1fr}.card{padding:18px}table{font-size:.84rem}th,td{padding:7px}.hero{padding:38px 17px 48px}}
 @media print{body{background:white}.top,.back{display:none}.card{box-shadow:none;break-inside:avoid}main{width:100%;margin:0}.hero{padding:20px}}
 
-.exercise-launch{display:inline-block;margin-top:18px;border:0;border-radius:999px;background:#173b70;color:#fff;padding:12px 18px;font-weight:850;text-decoration:none;box-shadow:0 5px 0 #0e294e}.exercise-launch:hover{background:#24558f}.exercise-launch:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
+.exercise-launch{display:inline-block;cursor:pointer;margin-top:18px;border:0;border-radius:999px;background:#173b70;color:#fff;padding:12px 18px;font-weight:850;text-decoration:none;box-shadow:0 5px 0 #0e294e}.exercise-launch:hover{background:#24558f}.exercise-launch:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
+
+.exercise-overlay[hidden]{display:none}.exercise-overlay{position:fixed;inset:0;z-index:10000;background:rgba(9,24,48,.84);display:flex;align-items:stretch;justify-content:center}
+.exercise-modal{width:100%;height:100%;overflow-y:auto;background:linear-gradient(145deg,#fff8d9,#fff);padding:clamp(18px,4vw,42px)}
+.exercise-modal-head{max-width:900px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:3px solid #ffd629;padding-bottom:15px}
+.exercise-modal-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:5px 0;color:#173b70}.exercise-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:900;color:#98720b}
+.exercise-close{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;background:#173b70;color:white;font-size:2rem;line-height:1;cursor:pointer}
+.exercise-intro,#exercise-content{max-width:900px;margin-left:auto;margin-right:auto}.exercise-intro{line-height:1.65;color:#5d6472}
+.exercise-question{border:1px solid #e6dfc9;border-radius:13px;padding:16px;margin:17px 0;background:#fffdf7}.exercise-question legend{font-weight:850;color:#173b70;padding:0 5px;line-height:1.5}
+.exercise-options{display:grid;gap:9px;margin-top:10px}.exercise-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:#f1f6fc;cursor:pointer}.exercise-option input{width:18px;height:18px;accent-color:#1769aa}
+.exercise-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.exercise-actions button{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:850;cursor:pointer}
+.exercise-correct{background:#1769aa;color:#fff}.exercise-reset{background:#fff0b0;color:#624b08}
+.exercise-wrong{margin:14px 0;padding:15px;border:1px solid #efc66c;border-left:5px solid #d99016;border-radius:12px;background:#fff9e9}.exercise-wrong h3{font-size:1.08rem;color:#8a5700;margin:0 0 8px}
+.exercise-answer{font-weight:850;color:#173b70}.exercise-why{margin-bottom:0;line-height:1.6}.exercise-score{padding:12px;background:#fff0b0;border-radius:10px;font-weight:850;color:#654d08}
+.exercise-all-good{padding:15px;background:#eaf8ef;border:1px solid #b9e2c7;border-radius:10px;color:#17633b;font-weight:850}
+.exercise-close:focus-visible,.exercise-actions button:focus-visible,.exercise-option input:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
+@media(max-width:600px){.exercise-actions button{flex:1}.exercise-modal{padding:15px}}
 </style>
 </head>
 <body>
@@ -63,7 +79,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <tr><td>3e groupe</td><td>Variables selon le verbe</td><td>je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent</td></tr></table>
 <p><b>À retenir :</b> les verbes être, avoir, aller et faire sont irréguliers : il faut apprendre leur conjugaison.</p>
 <div class="example"><b>Être :</b> je suis, tu es, il est, nous sommes, vous êtes, ils sont.<br><b>Avoir :</b> j’ai, tu as, il a, nous avons, vous avez, ils ont.</div>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=present">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="present">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="imparfait"><span class="tag">Leçon 2 · Temps simple</span><h2>L’imparfait de l’indicatif</h2>
@@ -75,7 +91,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <tr><td>-ais</td><td>-ais</td><td>-ait</td><td>-ions</td><td>-iez</td><td>-aient</td></tr></table>
 <p><b>Exemple : finir</b> → nous finissons → finiss- → je finissais, tu finissais, il finissait, nous finissions, vous finissiez, ils finissaient.</p>
 <div class="note">Exception importante : être donne le radical <b>ét-</b> : j’étais, tu étais, il était, nous étions, vous étiez, ils étaient.</div>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=imparfait">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="imparfait">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="futur"><span class="tag">Leçon 3 · Temps simple</span><h2>Le futur simple</h2>
@@ -87,7 +103,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <p><b>Exemples :</b> chanter → je chanterai ; finir → tu finiras ; prendre → nous prendrons.</p>
 <h3>Quelques radicaux irréguliers à connaître</h3>
 <table><tr><th>Verbe</th><th>Radical</th><th>Exemple</th></tr><tr><td>être</td><td>ser-</td><td>je serai</td></tr><tr><td>avoir</td><td>aur-</td><td>tu auras</td></tr><tr><td>aller</td><td>ir-</td><td>il ira</td></tr><tr><td>faire</td><td>fer-</td><td>nous ferons</td></tr><tr><td>venir</td><td>viendr-</td><td>vous viendrez</td></tr><tr><td>voir</td><td>verr-</td><td>ils verront</td></tr></table>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=futur">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="futur">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="passe-simple"><span class="tag">Leçon 4 · Temps simple du récit</span><h2>Le passé simple</h2>
@@ -99,7 +115,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <tr><td>Certains verbes en -ir et du 3e groupe</td><td>-is, -is, -it, -îmes, -îtes, -irent</td><td>je finis, tu finis, il finit, nous finîmes, vous finîtes, ils finirent</td></tr>
 <tr><td>Autres verbes du 3e groupe</td><td>souvent -us, -us, -ut, -ûmes, -ûtes, -urent</td><td>je fus, tu fus, il fut, nous fûmes, vous fûtes, ils furent</td></tr></table>
 <div class="note">Attention : les verbes du 3e groupe peuvent avoir des formes particulières. Apprends les formes données par ton professeur et vérifie-les dans un tableau de conjugaison.</div>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=passe-simple">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="passe-simple">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="passe-compose"><span class="tag">Leçon 5 · Temps composé</span><h2>Le passé composé</h2>
@@ -109,7 +125,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <ol><li>Conjugue avoir ou être au présent.</li><li>Ajoute le participe passé : chanté, fini, pris, venu…</li></ol>
 <p><b>Avec avoir :</b> j’ai parlé, tu as choisi, ils ont compris.</p><p><b>Avec être :</b> je suis parti(e), elle est venue, ils sont tombés.</p>
 <div class="note">Avec l’auxiliaire être, le participe passé s’accorde généralement avec le sujet : elle est partie ; ils sont partis. Avec avoir, il ne s’accorde généralement pas avec le sujet : elles ont chanté.</div>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=passe-compose">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="passe-compose">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="plus-que-parfait"><span class="tag">Leçon 6 · Temps composé</span><h2>Le plus-que-parfait</h2>
@@ -119,7 +135,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <p>Conjugue <b>avoir</b> ou <b>être</b> à l’imparfait, puis ajoute le participe passé.</p>
 <table><tr><th>Auxiliaire avoir</th><th>Auxiliaire être</th></tr><tr><td>j’avais terminé</td><td>j’étais parti(e)</td></tr><tr><td>tu avais choisi</td><td>tu étais venu(e)</td></tr><tr><td>nous avions compris</td><td>nous étions arrivé(e)s</td></tr></table>
 <p>Les règles d’accord du participe passé sont les mêmes que pour le passé composé.</p>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=plus-que-parfait">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="plus-que-parfait">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="imperatif"><span class="tag">Leçon 7 · Mode</span><h2>L’impératif présent</h2>
@@ -128,7 +144,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <p>Pour beaucoup de verbes, les formes ressemblent à celles du présent de l’indicatif :</p>
 <table><tr><th>Infinitif</th><th>Tu</th><th>Nous</th><th>Vous</th></tr><tr><td>chanter</td><td>chante</td><td>chantons</td><td>chantez</td></tr><tr><td>finir</td><td>finis</td><td>finissons</td><td>finissez</td></tr><tr><td>prendre</td><td>prends</td><td>prenons</td><td>prenez</td></tr></table>
 <div class="note">Pour les verbes du 1er groupe, le <b>-s</b> disparaît généralement à la 2e personne du singulier : tu chantes → chante ! Mais on écrit « vas-y » et « manges-en » devant <b>y</b> ou <b>en</b>.</div>
-<a class="exercise-launch" href="exercices-conjugaison.html?lecon=imperatif">✏️ Faire les exercices</a>
+<button class="exercise-launch" type="button" data-exercise="imperatif">✏️ Faire les exercices</button>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 
 <section class="card lesson" id="methode"><span class="tag">Fiche méthode</span><h2>Comment reconnaître et choisir le bon temps ?</h2>
@@ -145,6 +161,7 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <div class="note"><b>Petit conseil :</b> apprends d’abord les terminaisons, puis entraîne-toi à conjuguer un verbe de chaque groupe. Les progressions peuvent varier selon les classes : suis aussi les leçons et les verbes demandés par ton professeur.</div>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 </main>
+<div class="exercise-overlay" id="exercise-overlay" hidden><section class="exercise-modal" role="dialog" aria-modal="true" aria-labelledby="exercise-title"><header class="exercise-modal-head"><div><span class="exercise-kicker">ENTRAÎNEMENT · FRANÇAIS 5e</span><h2 id="exercise-title">✏️ Exercices</h2></div><button class="exercise-close" id="exercise-close" type="button" aria-label="Fermer les exercices" title="Quitter">×</button></header><p class="exercise-intro">Réponds aux deux exercices, puis clique sur « Corriger ». Les bonnes réponses restent en place : seules les erreurs sont affichées et expliquées.</p><div id="exercise-content"></div></section></div>
 <footer>Fiches de révision de français · Niveau 5e · Pense à vérifier les consignes de ton professeur.</footer>
 
 </body></html>
