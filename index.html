@@ -3,144 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
-  <title>Mon vocabulaire de français</title>
+  <meta name="theme-color" content="#101a38">
+  <meta name="description" content="Un répertoire personnel de vocabulaire français, classé par ordre alphabétique.">
+  <title>Mon répertoire de français</title>
   <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20243a;background:#f7f8fc;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh}
-    header{padding:42px 22px 34px;background:linear-gradient(135deg,#18254b,#394c85);color:white}
-    .wrap{width:min(980px,100% - 36px);margin:auto}
-    .eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#c5d2ff;font-weight:700}
-    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:12px 0}
-    header p{color:#e0e6ff;margin:0;max-width:620px;line-height:1.6}
-    main{padding:28px 0 60px}
-    .searchbox{display:flex;align-items:center;gap:12px;background:white;border:1px solid #e4e7f0;border-radius:16px;padding:13px 16px;box-shadow:0 8px 26px #1c28500b}
-    .searchbox span{font-size:1.2rem;color:#77809b}
-    input{border:0;outline:0;width:100%;font:inherit;font-size:1rem;color:#20243a;background:transparent}
-    .hint{font-size:.88rem;color:#737b93;margin:12px 2px 22px}
-    .letters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px}
-    .letters button{border:1px solid #e1e5ef;background:white;color:#435078;border-radius:9px;min-width:34px;padding:8px 9px;font-weight:650;cursor:pointer}
-    .letters button:hover,.letters button.active{background:#e9edff;border-color:#aab8f5;color:#263d92}
-    .section-title{display:flex;align-items:center;gap:12px;margin:26px 0 12px;color:#66708c;font-size:.8rem;font-weight:800;letter-spacing:.12em}
-    .section-title:after{content:"";height:1px;background:#e2e6ef;flex:1}
-    .word-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-    .word{border:1px solid #e5e8f1;background:white;border-radius:12px;padding:15px 16px;text-align:left;cursor:pointer;color:inherit;transition:.15s}
-    .word:hover{border-color:#b7c3f5;transform:translateY(-1px);box-shadow:0 7px 18px #1c28500b}
-    .word strong{display:block;font-size:1rem;margin-bottom:4px}
-    .word small{color:#78819a}
-    .empty{background:white;border:1px dashed #cfd5e4;border-radius:16px;padding:28px;text-align:center;color:#69728a;line-height:1.6}
-    .empty strong{display:block;color:#303956;font-size:1.05rem;margin-bottom:6px}
-    .definition{display:none;margin-top:18px;padding:20px 22px;background:#eef1ff;border:1px solid #dce2ff;border-radius:14px;line-height:1.65}
-    .definition.show{display:block}.definition h2{margin:0 0 6px;font-size:1.25rem;color:#273b88}.definition p{margin:0;color:#3e4969}
-    footer{text-align:center;color:#8a91a5;font-size:.82rem;padding:0 18px 28px}
-    @media(max-width:540px){header{padding-top:32px}.wrap{width:min(100% - 28px,980px)}}
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202944;background:#f5f7fc;font-synthesis:none;--navy:#17254b;--blue:#4059b8;--muted:#75809a;--line:#e4e8f1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer}
+    .topbar{background:#111c3b;color:#e8edff}.topbar-inner{width:min(1080px,100% - 40px);margin:auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:.01em}.brand span{color:#9eafff}.toplink{color:#d8e0ff;text-decoration:none;font-size:.9rem}
+    header{background:linear-gradient(125deg,#17254b,#344b91);color:white;padding:62px 20px 70px}
+    .hero{width:min(940px,100%);margin:auto}.eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:#b9c8ff;font-weight:800}
+    h1{font-size:clamp(2.35rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:14px 0}
+    .hero p{color:#e0e7ff;max-width:650px;line-height:1.7;margin:0;font-size:1.04rem}
+    .hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 13px;border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;color:#e8edff;font-size:.84rem}
+    main{width:min(940px,100% - 36px);margin:-28px auto 0;position:relative;padding-bottom:58px}
+    .panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 45px #1a2a5510;padding:24px}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+    .panel-head h2{font-size:1.16rem;margin:0;color:#25345d}.count{font-size:.82rem;color:var(--muted);background:#f2f4fa;padding:7px 10px;border-radius:999px;white-space:nowrap}
+    .searchbox{display:flex;align-items:center;gap:12px;background:#f8f9fd;border:1px solid #e5e9f2;border-radius:13px;padding:14px 15px}
+    .searchbox span{font-size:1.25rem;color:#7583aa}input{border:0;outline:0;width:100%;font-size:1rem;color:#202944;background:transparent}
+    input::placeholder{color:#9aa3b8}.hint{font-size:.85rem;color:var(--muted);margin:10px 2px 22px}
+    .letters-label{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#818ba3;margin:0 0 11px}
+    .letters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+    .letters button{border:1px solid #e4e8f1;background:white;color:#53617f;border-radius:9px;min-width:34px;padding:8px 9px;font-weight:700;font-size:.86rem}
+    .letters button:hover,.letters button.active{background:#eaf0ff;border-color:#b9c8ff;color:#2c469d}
+    .section-title{display:flex;align-items:center;gap:12px;margin:25px 0 12px;color:#78839e;font-size:.76rem;font-weight:850;letter-spacing:.14em}
+    .section-title:after{content:"";height:1px;background:#e8ebf3;flex:1}
+    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .word{border:1px solid #e6eaf2;background:white;border-radius:13px;padding:16px;text-align:left;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+    .word:hover{border-color:#b8c6f7;transform:translateY(-2px);box-shadow:0 8px 20px #1c28500c}
+    .word strong{display:block;font-size:1rem;margin-bottom:5px;color:#26365f}.word small{color:#8791a8}
+    .empty{background:#f9faff;border:1px dashed #cfd7e9;border-radius:15px;padding:34px 22px;text-align:center;color:#74809a;line-height:1.65}
+    .empty-icon{width:44px;height:44px;margin:0 auto 12px;border-radius:14px;background:#eaf0ff;color:#4059b8;display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+    .empty strong{display:block;color:#2c3b63;font-size:1.05rem;margin-bottom:5px}
+    .pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0 0}
+    .page-btn{border:1px solid #dfe5f1;background:white;color:#34456f;border-radius:11px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    .page-btn:hover:not(:disabled){background:#edf1ff;border-color:#b9c7f5}.page-btn:disabled{opacity:.42;cursor:not-allowed}
+    .page-status{min-width:100px;text-align:center;color:#6f7a94;font-size:.88rem;font-weight:700}
+    .definition{display:none;margin-top:18px;padding:22px;background:#eef2ff;border:1px solid #dce4ff;border-radius:15px;line-height:1.65}
+    .definition.show{display:block}.definition h2{margin:0 0 12px;font-size:1.45rem;color:#263d8c}
+    .detail-row{margin-top:10px}.detail-label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:850;color:#6475b0;margin-bottom:3px}.detail-row p{margin:0;color:#39476b}
+    .definition-close{float:right;border:0;background:transparent;color:#52628e;font-size:1.2rem;padding:2px 7px}
+    footer{text-align:center;color:#8992a8;font-size:.82rem;padding:0 18px 30px}
+    @media(max-width:600px){header{padding:48px 18px 58px}.topbar-inner{width:calc(100% - 32px)}main{width:calc(100% - 24px)}.panel{padding:17px;border-radius:16px}.word-list{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column;gap:9px}.pagination{gap:7px}.page-btn{padding:10px}.page-btn .btn-label{display:none}}
   </style>
 </head>
 <body>
+  <div class="topbar"><div class="topbar-inner"><div class="brand">MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#dictionnaire">Le dictionnaire ↓</a></div></div>
   <header>
-    <div class="wrap">
-      <div class="eyebrow">Répertoire de français</div>
-      <h1>Mon vocabulaire</h1>
-      <p>Tous les mots à connaître, rangés par ordre alphabétique. Recherche un mot ou sélectionne une lettre pour le retrouver facilement.</p>
+    <div class="hero">
+      <div class="eyebrow">Français · Vocabulaire</div>
+      <h1>Les mots, à portée de main.</h1>
+      <p>Un répertoire pour retrouver facilement les mots de français, comprendre leur sens et progresser à ton rythme. Tout est rangé par ordre alphabétique.</p>
+      <div class="hero-note"><span aria-hidden="true">✦</span> Ton dictionnaire personnel</div>
     </div>
   </header>
-  <main class="wrap">
-    <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot…" autocomplete="off"></label>
-    <p class="hint" id="count">Le dictionnaire sera complété avec les mots et définitions que tu fourniras.</p>
-    <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
-    <section id="results" aria-live="polite">
-      <div class="empty"><strong>Ton répertoire est prêt !</strong>Il n’y a pas encore de mots. Tu pourras me transmettre ta liste et tes définitions : je les ajouterai et les classerai automatiquement.</div>
-    </section>
-    <section class="definition" id="definition" aria-live="polite">
-      <h2 id="definition-word"></h2><p id="definition-text"></p>
+  <main id="dictionnaire">
+    <section class="panel" aria-labelledby="dictionary-title">
+      <div class="panel-head"><h2 id="dictionary-title">Le répertoire alphabétique</h2><span class="count" id="count">0 mot</span></div>
+      <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
+      <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre.</p>
+      <p class="letters-label">Parcourir l’alphabet</p>
+      <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
+      <section id="results" aria-live="polite"></section>
+      <nav class="pagination" id="pagination" aria-label="Navigation entre les pages">
+        <button class="page-btn" id="previous" type="button" disabled><span aria-hidden="true">←</span><span class="btn-label">Précédent</span></button>
+        <span class="page-status" id="page-status">Page 0 / 0</span>
+        <button class="page-btn" id="next" type="button" disabled><span class="btn-label">Suivant</span><span aria-hidden="true">→</span></button>
+      </nav>
+      <section class="definition" id="definition" aria-live="polite">
+        <button class="definition-close" id="close-definition" type="button" aria-label="Fermer la définition">×</button>
+        <h2 id="definition-word"></h2>
+        <div class="detail-row"><span class="detail-label">Nature du mot</span><p id="definition-nature"></p></div>
+        <div class="detail-row"><span class="detail-label">Définition</span><p id="definition-text"></p></div>
+        <div class="detail-row"><span class="detail-label">Exemple</span><p id="definition-example"></p></div>
+      </section>
     </section>
   </main>
-  <footer>Un répertoire simple pour apprendre et retrouver les mots de français.</footer>
+  <footer>Un outil pour apprendre, enrichir son vocabulaire et retrouver les mots facilement.</footer>
   <script>
-    // Les mots et leurs définitions seront ajoutés ici.
-    const vocabulary = [
-      // Exemple de format : { word: "abécédaire", definition: "Livre qui présente les lettres de l’alphabet." }
-    ];
+    // Les entrées seront ajoutées à la fin, à partir de la liste fournie.
+    // Format : { word: "mot", nature: "nom", definition: "sens du mot", example: "phrase d'exemple" }
+    const vocabulary = [];
 
+    const PAGE_SIZE = 12;
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     const search = document.querySelector("#search");
     const letters = document.querySelector("#letters");
     const results = document.querySelector("#results");
     const count = document.querySelector("#count");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const pageStatus = document.querySelector("#page-status");
     const definition = document.querySelector("#definition");
     let activeLetter = "";
+    let currentPage = 1;
 
-    const sortedWords = () => [...vocabulary].sort((a,b) =>
-      a.word.localeCompare(b.word, "fr", { sensitivity: "base" })
-    );
+    const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
+    const sortedWords = () => [...vocabulary].sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
+
+    function getFilteredWords() {
+      const query = normalize(search.value.trim());
+      return sortedWords().filter(item => {
+        const first = normalize(item.word[0] || "").toUpperCase();
+        const matchesLetter = !activeLetter || first === activeLetter;
+        const searchable = normalize([item.word,item.nature,item.definition,item.example].filter(Boolean).join(" "));
+        return matchesLetter && (!query || searchable.includes(query));
+      });
+    }
 
     function renderLetters() {
-      letters.innerHTML = "";
-      const all = document.createElement("button");
-      all.textContent = "Tout";
-      all.className = activeLetter === "" ? "active" : "";
-      all.addEventListener("click", () => { activeLetter = ""; render(); });
-      letters.append(all);
-      alphabet.forEach(letter => {
+      letters.replaceChildren();
+      const choices = [{label:"Tout",value:""}, ...alphabet.map(letter => ({label:letter,value:letter}))];
+      choices.forEach(choice => {
         const button = document.createElement("button");
-        button.textContent = letter;
-        button.className = activeLetter === letter ? "active" : "";
-        button.addEventListener("click", () => { activeLetter = letter; render(); });
+        button.type = "button";
+        button.textContent = choice.label;
+        button.classList.toggle("active", activeLetter === choice.value);
+        button.setAttribute("aria-pressed", String(activeLetter === choice.value));
+        button.addEventListener("click", () => { activeLetter = choice.value; currentPage = 1; render(); });
         letters.append(button);
       });
     }
 
     function showDefinition(item) {
       document.querySelector("#definition-word").textContent = item.word;
-      document.querySelector("#definition-text").textContent = item.definition;
+      document.querySelector("#definition-nature").textContent = item.nature || "Non précisée";
+      document.querySelector("#definition-text").textContent = item.definition || "Définition à compléter.";
+      document.querySelector("#definition-example").textContent = item.example || "Exemple à compléter.";
       definition.classList.add("show");
-      definition.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      definition.scrollIntoView({behavior:"smooth",block:"nearest"});
     }
 
     function render() {
       renderLetters();
-      const query = search.value.trim().toLocaleLowerCase("fr");
-      const filtered = sortedWords().filter(item =>
-        (!activeLetter || item.word[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase() === activeLetter) &&
-        (!query || item.word.toLocaleLowerCase("fr").includes(query) || item.definition.toLocaleLowerCase("fr").includes(query))
-      );
-      count.textContent = vocabulary.length + (vocabulary.length > 1 ? " mots dans le répertoire." : " mot dans le répertoire.");
-      results.innerHTML = "";
+      const filtered = getFilteredWords();
+      const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+      currentPage = Math.min(Math.max(currentPage, 1), Math.max(totalPages, 1));
+      count.textContent = vocabulary.length + (vocabulary.length > 1 ? " mots" : " mot");
+      results.replaceChildren();
       definition.classList.remove("show");
+
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.innerHTML = "<strong>Aucun mot trouvé</strong>Essaie une autre recherche ou choisis une autre lettre.";
+        const icon = document.createElement("div");
+        icon.className = "empty-icon";
+        icon.textContent = vocabulary.length ? "⌕" : "Aa";
+        const title = document.createElement("strong");
+        title.textContent = vocabulary.length ? "Aucun mot trouvé" : "Ton répertoire est prêt à être rempli";
+        const message = document.createElement("span");
+        message.textContent = vocabulary.length
+          ? "Essaie une autre recherche ou sélectionne une autre lettre."
+          : "Il n’y a pas encore de mots. Quand tu me donneras ta liste et tes définitions, je les ajouterai ici et ils seront classés automatiquement.";
+        empty.append(icon,title,message);
         results.append(empty);
-        return;
-      }
-      const groups = {};
-      filtered.forEach(item => {
-        const key = item.word[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
-        (groups[key] ||= []).push(item);
-      });
-      Object.keys(groups).sort().forEach(letter => {
-        const heading = document.createElement("h2");
-        heading.className = "section-title";
-        heading.textContent = letter;
-        results.append(heading);
-        const list = document.createElement("div");
-        list.className = "word-list";
-        groups[letter].forEach(item => {
-          const button = document.createElement("button");
-          button.className = "word";
-          const title = document.createElement("strong");
-          title.textContent = item.word;
-          const subtitle = document.createElement("small");
-          subtitle.textContent = "Afficher la définition";
-          button.append(title, subtitle);
-          button.addEventListener("click", () => showDefinition(item));
-          list.append(button);
+      } else {
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageWords = filtered.slice(start, start + PAGE_SIZE);
+        const groups = new Map();
+        pageWords.forEach(item => {
+          const key = normalize(item.word[0] || "#").toUpperCase();
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(item);
         });
-        results.append(list);
-      });
+        groups.forEach((items, letter) => {
+          const heading = document.createElement("h3");
+          heading.className = "section-title";
+          heading.textContent = letter;
+          results.append(heading);
+          const list = document.createElement("div");
+          list.className = "word-list";
+          items.forEach(item => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "word";
+            const title = document.createElement("strong");
+            title.textContent = item.word;
+            const subtitle = document.createElement("small");
+            subtitle.textContent = item.nature || "Voir la fiche du mot";
+            button.append(title,subtitle);
+            button.addEventListener("click", () => showDefinition(item));
+            list.append(button);
+          });
+          results.append(list);
+        });
+      }
+
+      pageStatus.textContent = totalPages ? "Page " + currentPage + " / " + totalPages : "Page 0 / 0";
+      previous.disabled = currentPage <= 1 || totalPages === 0;
+      next.disabled = currentPage >= totalPages || totalPages === 0;
     }
-    search.addEventListener("input", render);
+
+    previous.addEventListener("click", () => { if (currentPage > 1) { currentPage--; render(); } });
+    next.addEventListener("click", () => { currentPage++; render(); });
+    search.addEventListener("input", () => { currentPage = 1; render(); });
+    document.querySelector("#close-definition").addEventListener("click", () => definition.classList.remove("show"));
     render();
   </script>
 </body>
