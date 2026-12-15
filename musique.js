@@ -6,7 +6,7 @@
   const button = document.createElement("button");
   button.type = "button";
   button.className = "music-toggle";
-  button.textContent = "🍌 Banana Party : OFF";
+  button.textContent = "🎵 Happy : OFF";
   button.setAttribute("aria-pressed", "false");
   button.setAttribute("aria-label", "Activer la musique de fond");
   button.title = "Activer ou couper la musique";
@@ -110,7 +110,7 @@
       await audio.resume();
       step = 0;
       playing = true;
-      button.textContent = "🍌 Banana Party : ON";
+      button.textContent = "🎵 Happy : ON";
       button.setAttribute("aria-pressed", "true");
       button.setAttribute("aria-label", "Couper la musique de fond");
       playStep();
