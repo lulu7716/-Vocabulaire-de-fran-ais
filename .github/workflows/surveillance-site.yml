@@ -115,11 +115,22 @@ jobs:
               except (ValueError, KeyError, TypeError, IndexError) as error:
                   errors.append(f"Configuration Vercel invalide : {error}")
 
+          forbidden_patterns = (
+              "innerHTML", "outerHTML", "insertAdjacentHTML", "eval(",
+              "new Function", "fetch(", "XMLHttpRequest", "WebSocket",
+              "EventSource", "localStorage", "sessionStorage",
+              "document.cookie", "postMessage(", "sendBeacon(", "window.open("
+          )
           for script in scripts:
-              if not (ROOT / script).is_file():
+              script_path = ROOT / script
+              if not script_path.is_file():
                   errors.append(f"Script manquant : {script}")
               else:
-                  print(f"OK : {script} présent")
+                  source = script_path.read_text(encoding="utf-8")
+                  for pattern in forbidden_patterns:
+                      if pattern.lower() in source.lower():
+                          errors.append(f"{script} : motif à examiner : {pattern}")
+                  print(f"OK : {script} présent et analysé")
 
           if errors:
               print("\\n".join("ERREUR : " + error for error in errors))
