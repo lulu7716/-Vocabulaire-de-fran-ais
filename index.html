@@ -112,9 +112,45 @@
     .banana{font-size:2.1rem;align-self:flex-start;margin:5px 0 0 2px;transform:rotate(-18deg)}
     @media(max-width:600px){.minion-buddies{height:100px}.minion{transform:scale(.88);transform-origin:bottom left}.minion-two{transform:scale(.82) rotate(5deg);transform-origin:bottom left}}
 
+
+    /* Guide de démarrage affiché en premier pour les élèves */
+    .start-guide{display:block!important;visibility:visible!important;position:relative;z-index:5;background:linear-gradient(135deg,#fff9d9,#fff0a6);border-bottom:4px solid #e8bd22;padding:28px 18px 30px}
+    .start-guide-inner{width:min(980px,100%);margin:0 auto}
+    .start-guide-heading{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px}
+    .start-guide-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:#173b70;color:white;font-size:1.6rem}
+    .start-guide-kicker{margin:0 0 4px;color:#8a6810;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+    .start-guide h2{margin:0 0 7px;color:#173b70;font-size:clamp(1.45rem,3vw,2rem)}
+    .start-guide-intro{margin:0;color:#4f5360;line-height:1.55}
+    .start-guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+    .start-guide-steps li{display:flex;align-items:flex-start;gap:12px;padding:16px;background:#fff;border:1px solid #ecd98e;border-radius:15px}
+    .guide-number{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#1769aa;color:#fff;font-weight:900}
+    .start-guide h3{margin:2px 0 6px;color:#174b7a;font-size:1rem}
+    .start-guide-steps p{margin:0;color:#555b68;font-size:.91rem;line-height:1.55}
+    .start-guide-tip{margin:15px 0 0;padding:12px 15px;border-radius:12px;background:#fff4c4;color:#5d4b18;line-height:1.5}
+    .start-guide-go{display:inline-flex;margin-top:15px;padding:12px 17px;border-radius:11px;background:#173b70;color:white;text-decoration:none;font-weight:800}
+    .start-guide-go:hover{background:#24558f}
+    @media(max-width:650px){.start-guide{padding:22px 14px}.start-guide-steps{grid-template-columns:1fr}.start-guide-heading{gap:11px}.start-guide-icon{flex-basis:44px;width:44px;height:44px}}
+
   </style>
 </head>
 <body>
+  <section class="start-guide" id="tutoriel" aria-labelledby="start-guide-title">
+    <div class="start-guide-inner">
+      <div class="start-guide-heading">
+        <span class="start-guide-icon" aria-hidden="true">📘</span>
+        <div><p class="start-guide-kicker">GUIDE DE DÉMARRAGE</p><h2 id="start-guide-title">Bienvenue dans le dictionnaire !</h2>
+        <p class="start-guide-intro">Tu utilises ce site pour retrouver les mots étudiés en français et comprendre leur sens. Suis ces étapes pour apprendre à t’en servir.</p></div>
+      </div>
+      <ol class="start-guide-steps">
+        <li><span class="guide-number">1</span><div><h3>🔎 Trouver un mot</h3><p>Dans la barre « Rechercher un mot ou une définition », écris le mot que tu cherches. Tu peux aussi saisir un morceau de sa définition. La liste se met à jour toute seule.</p></div></li>
+        <li><span class="guide-number">2</span><div><h3>🔤 Utiliser les lettres</h3><p>Appuie sur une lettre pour afficher uniquement les mots qui commencent par cette lettre. Choisis « Tout » pour revoir tous les mots. Tu peux combiner la lettre et la recherche.</p></div></li>
+        <li><span class="guide-number">3</span><div><h3>📖 Lire une définition</h3><p>Clique sur le nom d’un mot dans une fiche. Une fenêtre s’ouvre avec sa définition. Pour la fermer, appuie sur la croix ou sur la touche Échap.</p></div></li>
+        <li><span class="guide-number">4</span><div><h3>➡️ Changer de page</h3><p>Si les mots ne tiennent pas tous sur une page, utilise les boutons « Précédent » et « Suivant » en bas de la liste. Le numéro indique la page affichée.</p></div></li>
+      </ol>
+      <p class="start-guide-tip"><strong>💡 Astuce :</strong> pour recommencer, efface le texte de recherche et sélectionne « Tout ». Sur téléphone, fais simplement défiler la page avec ton doigt.</p>
+      <a class="start-guide-go" href="#dictionnaire">J’ai compris, découvrir le dictionnaire ↓</a>
+    </div>
+  </section>
   <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#tutoriel">Comment utiliser ? ↓</a></div></div>
   <header>
     <div class="hero">
@@ -127,15 +163,6 @@
     </div>
   </header>
   <main>
-    <section class="tutorial" id="tutoriel" aria-labelledby="tutorial-title">
-      <h2 id="tutorial-title">📘 Comment utiliser le dictionnaire ?</h2>
-      <p class="tutorial-intro">Bienvenue ! Voici comment utiliser toutes les fonctions du dictionnaire.</p>
-      <div class="tutorial-steps">
-        <article class="tutorial-step"><b><span>1</span> 🔎 Recherche un mot</b><p>Appuie sur la barre de recherche, puis écris le mot que tu cherches. Tu peux aussi taper un morceau de sa définition. Les résultats s’affichent automatiquement.</p></article>
-        <article class="tutorial-step"><b><span>2</span> 🔤 Parcours l’alphabet</b><p>Choisis une lettre pour voir les mots qui commencent par celle-ci. Appuie sur « Tout » pour retrouver tous les mots.</p></article>
-        <article class="tutorial-step"><b><span>3</span> 📖 Lis les définitions</b><p>Clique sur une fiche de mot pour ouvrir sa définition. Utilise « Précédent » et « Suivant » en bas pour changer de page.</p></article>
-      </div>
-    </section>
     <section class="panel" id="dictionnaire" aria-labelledby="dictionary-title">
       <div class="panel-head"><h2 id="dictionary-title">Le répertoire alphabétique</h2><span class="count" id="count" aria-live="polite">15 mots</span></div>
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
