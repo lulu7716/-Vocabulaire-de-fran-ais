@@ -30,7 +30,7 @@
     .letters button:hover,.letters button.active{background:#eaf0ff;border-color:#b9c8ff;color:#2c469d}
     .section-title{display:flex;align-items:center;gap:12px;margin:25px 0 12px;color:#78839e;font-size:.76rem;font-weight:850;letter-spacing:.14em}
     .section-title:after{content:"";height:1px;background:#e8ebf3;flex:1}
-    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .results-summary{font-size:.83rem;color:#7a849c;margin:-10px 2px 14px;min-height:1.2em}\n    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .word{border:1px solid #e6eaf2;background:white;border-radius:13px;padding:16px;text-align:left;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
     .word:hover{border-color:#b8c6f7;transform:translateY(-2px);box-shadow:0 8px 20px #1c28500c}
     .word strong{display:block;font-size:1rem;margin-bottom:5px;color:#26365f}.word small{color:#8791a8}
@@ -66,6 +66,7 @@
       <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre.</p>
       <p class="letters-label">Parcourir l’alphabet</p>
       <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
+      <p class="results-summary" id="results-summary" aria-live="polite"></p>
       <section id="results" aria-live="polite"></section>
       <nav class="pagination" id="pagination" aria-label="Navigation entre les pages">
         <button class="page-btn" id="previous" type="button" disabled><span aria-hidden="true">←</span><span class="btn-label">Précédent</span></button>
@@ -92,7 +93,7 @@
     const search = document.querySelector("#search");
     const letters = document.querySelector("#letters");
     const results = document.querySelector("#results");
-    const count = document.querySelector("#count");
+    const count = document.querySelector("#count");\n    const resultsSummary = document.querySelector("#results-summary");
     const previous = document.querySelector("#previous");
     const next = document.querySelector("#next");
     const pageStatus = document.querySelector("#page-status");
@@ -144,6 +145,7 @@
       count.textContent = vocabulary.length + (vocabulary.length > 1 ? " mots" : " mot");
       results.replaceChildren();
       definition.classList.remove("show");
+      resultsSummary.textContent = filtered.length ? "Affichage de " + ((currentPage - 1) * PAGE_SIZE + 1) + " à " + Math.min(currentPage * PAGE_SIZE, filtered.length) + " sur " + filtered.length + " résultat(s)" : "";
 
       if (!filtered.length) {
         const empty = document.createElement("div");
@@ -200,6 +202,7 @@
     next.addEventListener("click", () => { currentPage++; render(); });
     search.addEventListener("input", () => { currentPage = 1; render(); });
     document.querySelector("#close-definition").addEventListener("click", () => definition.classList.remove("show"));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") definition.classList.remove("show"); });
     render();
   </script>
 </body>
