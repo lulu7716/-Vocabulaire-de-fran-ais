@@ -100,13 +100,22 @@
     .minion-two:before{top:23px;height:25px;left:5px;right:5px}
     .minion-two i{top:31px;left:22px}
     .minion-two:after{bottom:10px;height:25px}
+    .tutorial{margin:0 0 18px;background:#fffdf3;border:1px solid #ecd98e;border-radius:20px;padding:22px;box-shadow:0 12px 30px #9a741510}
+    .tutorial h2{margin:0 0 7px;color:#173b70;font-size:1.2rem}
+    .tutorial-intro{margin:0 0 16px;color:#6d633e;line-height:1.55}
+    .tutorial-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .tutorial-step{background:#fff5c9;border:1px solid #f0df9b;border-radius:14px;padding:14px}
+    .tutorial-step b{display:flex;align-items:center;gap:8px;color:#174b7a;margin-bottom:6px}
+    .tutorial-step b span{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#1769aa;color:white;font-size:.8rem}
+    .tutorial-step p{margin:0;color:#665d42;font-size:.9rem;line-height:1.5}
+    @media(max-width:600px){.tutorial{padding:17px}.tutorial-steps{grid-template-columns:1fr}}
     .banana{font-size:2.1rem;align-self:flex-start;margin:5px 0 0 2px;transform:rotate(-18deg)}
     @media(max-width:600px){.minion-buddies{height:100px}.minion{transform:scale(.88);transform-origin:bottom left}.minion-two{transform:scale(.82) rotate(5deg);transform-origin:bottom left}}
 
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#dictionnaire">Le dictionnaire ↓</a></div></div>
+  <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#tutoriel">Comment utiliser ? ↓</a></div></div>
   <header>
     <div class="hero">
       <div class="minion-buddies" aria-hidden="true"><span class="minion minion-one"><i></i></span><span class="minion minion-two"><i></i></span><span class="banana">🍌</span></div>
@@ -116,8 +125,17 @@
       <div class="hero-note"><span aria-hidden="true">🍌</span> Le dictionnaire le plus rigolo du collège !</div>
     </div>
   </header>
-  <main id="dictionnaire">
-    <section class="panel" aria-labelledby="dictionary-title">
+  <main>
+    <section class="tutorial" id="tutoriel" aria-labelledby="tutorial-title">
+      <h2 id="tutorial-title">📘 Comment utiliser le dictionnaire ?</h2>
+      <p class="tutorial-intro">En trois petites étapes, les Minions t’aident à retrouver et comprendre tes mots.</p>
+      <div class="tutorial-steps">
+        <article class="tutorial-step"><b><span>1</span> Recherche un mot</b><p>Écris un mot ou une partie de sa définition dans la barre de recherche. Les résultats se mettent à jour automatiquement.</p></article>
+        <article class="tutorial-step"><b><span>2</span> Choisis une lettre</b><p>Appuie sur une lettre de l’alphabet pour afficher les mots qui commencent par celle-ci. « Tout » permet de revenir à la liste complète.</p></article>
+        <article class="tutorial-step"><b><span>3</span> Découvre le sens</b><p>Clique sur une fiche pour afficher sa définition. Utilise « Précédent » et « Suivant » pour parcourir les pages.</p></article>
+      </div>
+    </section>
+    <section class="panel" id="dictionnaire" aria-labelledby="dictionary-title">
       <div class="panel-head"><h2 id="dictionary-title">Le répertoire alphabétique</h2><span class="count" id="count" aria-live="polite">7 mots</span></div>
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
       <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre. Clique sur une fiche pour découvrir son sens.</p>
@@ -155,6 +173,7 @@
       { word: "irascible", definition: "Qui se met facilement en colère ; qui a un caractère colérique." },
       { word: "perfide", definition: "Qui trompe ou cherche à nuire en cachant ses véritables intentions." },
       { word: "sournois", definition: "Qui agit en cachette, de façon dissimulée, souvent pour tromper." },
+      { word: "vigoureux", definition: "Qui a beaucoup de force, d’énergie ou de vigueur ; robuste et plein de vitalité." },
       { word: "écueil", definition: "Obstacle ou difficulté qui risque de faire échouer une action ou un projet." }
     ];
 
