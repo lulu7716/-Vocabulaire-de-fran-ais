@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a38">
+  <meta name="theme-color" content="#ffd629">
   <meta name="description" content="Un répertoire personnel de vocabulaire français, classé par ordre alphabétique.">
-  <title>Mon répertoire de français</title>
+  <title>Le vocabulaire des Minions</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202944;background:#f5f7fc;font-synthesis:none;--navy:#17254b;--blue:#4059b8;--muted:#75809a;--line:#e4e8f1}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}
@@ -52,16 +52,56 @@
     .definition-close{float:right;border:0;background:transparent;color:#52628e;font-size:1.2rem;padding:2px 7px}
     footer{text-align:center;color:#8992a8;font-size:.82rem;padding:0 18px 30px}
     @media(max-width:600px){header{padding:48px 18px 58px}.topbar-inner{width:calc(100% - 32px)}main{width:calc(100% - 24px)}.panel{padding:17px;border-radius:16px}.word-list{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column;gap:9px}.pagination{gap:7px}.page-btn{padding:10px}.page-btn .btn-label{display:none}}
+
+    /* Thème Minions : jaune soleil, bleu salopette et détails rigolos */
+    :root{color:#24304a;background:#fffbea;--navy:#173b70;--blue:#1769aa;--muted:#77745f;--line:#f0df9b}
+    .topbar{background:#173b70;color:#fff8cf;border-bottom:5px solid #ffd629}
+    .brand span{color:#ffd629}.toplink{color:#fff3b0}
+    header{background:radial-gradient(circle at 82% 18%,#ffe76c 0,transparent 26%),linear-gradient(125deg,#ffd629,#ffed83 55%,#f6c51a);color:#173b70}
+    header:after{content:"🍌";right:5%;bottom:-22px;font-size:clamp(5rem,12vw,9rem);color:#ffffff55;letter-spacing:0}
+    .eyebrow{color:#315b87}
+    .hero p{color:#29466b}
+    .hero-note{border:2px solid #fff4b0;background:#ffffff8c;color:#173b70;font-weight:750}
+    .panel{border-color:#f1df9b;box-shadow:0 20px 60px #9a74151c}
+    .panel-head h2{color:#173b70}.count{background:#fff3bf;color:#725817}
+    .searchbox{background:#fffdf4;border-color:#ecd98e}
+    .searchbox span{color:#b18a12}
+    .letters button{border-color:#eddfae;color:#4d5b6d}
+    .letters button:hover:not(:disabled),.letters button.active{background:#fff0a8;border-color:#e4bd26;color:#174d80}
+    .section-title{color:#9a791a}.section-title:after{background:#f0e4b9}
+    .word{border-color:#f0e3bb;background:linear-gradient(145deg,#fffef9,#fff9df)}
+    .word:hover{border-color:#e3bd2a;box-shadow:0 8px 20px #9a74151c}
+    .word strong{color:#174b7a}
+    .empty{background:#fffdf3;border-color:#e7d48e}.empty-icon{background:#fff0a8;color:#185b91}
+    .empty strong{color:#174b7a}
+    .page-btn{border-color:#eadcae;color:#174b7a}
+    .page-btn:hover:not(:disabled){background:#fff3bd;border-color:#e4c34c}
+    .definition{background:#eef6ff;border-color:#c8def3}
+    .definition h2{color:#174b7a}.detail-label{color:#2874a9}
+    .definition-close{color:#416b8d}
+    .minion-buddies{height:118px;display:flex;align-items:flex-end;gap:12px;margin:0 0 12px;position:relative}
+    .minion{position:relative;display:block;width:61px;height:91px;border-radius:32px 32px 21px 21px;background:linear-gradient(90deg,#e9ad08,#ffe34a 38%,#ffcf22);border:2px solid #d5a40b;box-shadow:inset -7px 0 #d9a20b55}
+    .minion:before{content:"";position:absolute;left:8px;right:8px;top:24px;height:26px;border:5px solid #9aa2a8;border-radius:20px;background:#fff;box-shadow:0 2px 0 #69737b}
+    .minion:after{content:"";position:absolute;left:0;right:0;bottom:15px;height:24px;background:#2864a0;border-radius:2px 2px 15px 15px;border-top:4px solid #174b7a}
+    .minion i{position:absolute;z-index:2;top:32px;left:24px;width:11px;height:11px;border-radius:50%;background:#5b4129;border:3px solid #fff}
+    .minion-two{width:53px;height:76px;background:linear-gradient(90deg,#edb20d,#ffdf40 40%,#f6c51a);transform:rotate(5deg)}
+    .minion-two:before{top:19px;height:22px;left:6px;right:6px}
+    .minion-two i{top:26px;left:20px}
+    .minion-two:after{bottom:12px;height:20px}
+    .banana{font-size:2.1rem;align-self:flex-start;margin:5px 0 0 2px;transform:rotate(-18deg)}
+    @media(max-width:600px){.minion-buddies{height:100px}.minion{transform:scale(.88);transform-origin:bottom left}.minion-two{transform:scale(.82) rotate(5deg);transform-origin:bottom left}}
+
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="topbar-inner"><div class="brand">MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#dictionnaire">Le dictionnaire ↓</a></div></div>
+  <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><a class="toplink" href="#dictionnaire">Le dictionnaire ↓</a></div></div>
   <header>
     <div class="hero">
-      <div class="eyebrow">Français · Vocabulaire</div>
-      <h1>Les mots, à portée de main.</h1>
-      <p>Un répertoire pour retrouver facilement les mots de français, comprendre leur sens et progresser à ton rythme. Tout est rangé par ordre alphabétique.</p>
-      <div class="hero-note"><span aria-hidden="true">✦</span> Ton dictionnaire personnel</div>
+      <div class="minion-buddies" aria-hidden="true"><span class="minion minion-one"><i></i></span><span class="minion minion-two"><i></i></span><span class="banana">🍌</span></div>
+      <div class="eyebrow">Français · Vocabulaire version Minions</div>
+      <h1>Banana… et des mots !</h1>
+      <p>Les Minions t’aident à enrichir ton vocabulaire ! Retrouve facilement tes mots de français, cherche leur définition et progresse à ton rythme. Tout est rangé par ordre alphabétique.</p>
+      <div class="hero-note"><span aria-hidden="true">🍌</span> Le dictionnaire le plus rigolo du collège !</div>
     </div>
   </header>
   <main id="dictionnaire">
