@@ -8,6 +8,8 @@ on:
       - "conjugaison.html"
       - "redaction.html"
       - "vocabulaire.js"
+      - "accueil.js"
+      - "vercel.json"
       - "exercices.js"
       - ".github/workflows/surveillance-site.yml"
   schedule:
@@ -38,7 +40,7 @@ jobs:
 
           ROOT = Path(".")
           pages = ["index.html", "conjugaison.html", "redaction.html"]
-          scripts = ["vocabulaire.js", "exercices.js"]
+          scripts = ["accueil.js", "vocabulaire.js", "exercices.js"]
           errors = []
 
           class Audit(HTMLParser):
@@ -96,6 +98,23 @@ jobs:
                           errors.append(f"{page} : impossible de lire la cible : {link}")
               print(f"OK : {page} ({len(audit.ids)} identifiants vérifiés)")
 
+          config = ROOT / "vercel.json"
+          if not config.is_file():
+              errors.append("Configuration Vercel absente : vercel.json")
+          else:
+              import json
+              try:
+                  settings = json.loads(config.read_text(encoding="utf-8"))
+                  headers = settings["headers"][0]["headers"]
+                  security = {item["key"].lower(): item["value"] for item in headers}
+                  for required in ("content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"):
+                      if required not in security:
+                          errors.append(f"Vercel : en-tête de sécurité absent : {required}")
+                  if "connect-src 'none'" not in security.get("content-security-policy", ""):
+                      errors.append("Vercel : la CSP doit bloquer les connexions réseau")
+              except (ValueError, KeyError, TypeError, IndexError) as error:
+                  errors.append(f"Configuration Vercel invalide : {error}")
+
           for script in scripts:
               if not (ROOT / script).is_file():
                   errors.append(f"Script manquant : {script}")
@@ -109,5 +128,6 @@ jobs:
           PY
       - name: Vérifier la syntaxe JavaScript
         run: |
+          node --check accueil.js
           node --check vocabulaire.js
           node --check exercices.js
