@@ -148,7 +148,7 @@
     </div>
   </section>
 
-  <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><nav style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><a class="toplink" href="conjugaison.html">📚 Conjugaison</a><a class="toplink" href="redaction.html">✍️ Rédaction</a></nav></div></div>
+  <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><nav style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><a class="toplink" href="#tutoriel">📘 Tutoriel</a><a class="toplink" href="conjugaison.html">📚 Conjugaison</a><a class="toplink" href="redaction.html">✍️ Rédaction</a></nav></div></div>
   <header>
     <div class="hero">
       <div class="minion-buddies" aria-hidden="true"><span class="minion minion-one"><i></i></span><span class="minion minion-two"><i></i></span><span class="banana">🍌</span></div>
@@ -156,9 +156,21 @@
       <h1>Banana… et des mots !</h1>
       <p>Les Minions t’aident à enrichir ton vocabulaire ! Retrouve facilement tes mots de français, cherche leur définition et progresse à ton rythme. Tout est rangé par ordre alphabétique.</p>
       <div class="hero-note"><span aria-hidden="true">🍌</span> Le dictionnaire le plus rigolo du collège !</div>
+      <p style="margin-top:18px"><a class="hero-note" href="#tutoriel" style="text-decoration:none">📘 Voir le tutoriel d’utilisation ↓</a></p>
     </div>
   </header>
   <main>
+    <section class="panel" id="tutoriel" aria-labelledby="tutorial-title" style="margin-bottom:18px">
+      <div class="panel-head"><h2 id="tutorial-title">📘 Comment utiliser le répertoire ?</h2><span class="count">Guide rapide</span></div>
+      <ol style="line-height:1.8;color:#39476b;padding-left:22px;margin:0">
+        <li><strong>Rechercher un mot :</strong> écris un mot ou une partie de sa définition dans la barre de recherche.</li>
+        <li><strong>Parcourir l’alphabet :</strong> sélectionne une lettre pour afficher les mots qui commencent par celle-ci.</li>
+        <li><strong>Lire une définition :</strong> clique sur une fiche de mot pour afficher sa définition.</li>
+        <li><strong>Naviguer :</strong> utilise les boutons « Précédent » et « Suivant » pour changer de page.</li>
+        <li><strong>Réviser :</strong> essaie de retrouver le sens du mot avant d’ouvrir sa fiche, puis relis-le à voix haute.</li>
+        <li><strong>Les autres rubriques :</strong> utilise les liens « Conjugaison » et « Rédaction » en haut de la page pour accéder aux cours.</li>
+      </ol>
+    </section>
     <section class="panel" id="dictionnaire" aria-labelledby="dictionary-title">
       <div class="panel-head"><h2 id="dictionary-title" tabindex="-1">Le répertoire alphabétique</h2><span class="count" id="count" aria-live="polite">14 mots</span></div>
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
