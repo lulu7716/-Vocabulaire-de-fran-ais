@@ -312,4 +312,10 @@
       }
     }
   });
+
+  // Sur la page dédiée, ouvre directement la leçon demandée dans l’URL.
+  const requestedLesson = new URLSearchParams(window.location.search).get("lecon");
+  if (requestedLesson && exercises[requestedLesson]) {
+    renderExercises(requestedLesson, null);
+  }
 })();
