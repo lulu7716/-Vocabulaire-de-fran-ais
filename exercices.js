@@ -149,7 +149,7 @@
   }
 
   let previousFocus = null;
-  let activeKey = null;
+  let previousBodyOverflow = "";
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -172,8 +172,7 @@
   function closeExercises() {
     if (overlay.hidden) return;
     overlay.hidden = true;
-    document.body.style.overflow = "";
-    activeKey = null;
+    document.body.style.overflow = previousBodyOverflow;
     if (previousFocus && previousFocus.isConnected) previousFocus.focus();
   }
 
@@ -181,7 +180,6 @@
     const lesson = exercises[key];
     if (!lesson) return;
 
-    activeKey = key;
     previousFocus = trigger;
     title.textContent = "✏️ Exercices : " + lesson.title;
     content.replaceChildren();
@@ -218,7 +216,11 @@
     actions.append(correctButton, resetButton);
 
     const feedback = element("section", "exercise-feedback");
+    feedback.setAttribute("role", "status");
     feedback.setAttribute("aria-live", "polite");
+    feedback.setAttribute("aria-atomic", "true");
+
+    form.addEventListener("change", () => feedback.replaceChildren());
 
     correctButton.addEventListener("click", () => {
       feedback.replaceChildren();
@@ -265,6 +267,7 @@
 
     form.append(actions, feedback);
     content.append(form);
+    previousBodyOverflow = document.body.style.overflow;
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
     closeButton.focus();
@@ -297,6 +300,9 @@
       if (focusable.length === 0) {
         event.preventDefault();
         modal.focus();
+      } else if (!modal.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
       } else if (event.shiftKey && document.activeElement === focusable[0]) {
         event.preventDefault();
         focusable[focusable.length - 1].focus();
