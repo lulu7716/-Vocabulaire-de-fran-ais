@@ -12,15 +12,16 @@
     button,input{font:inherit}button{cursor:pointer}
     :focus-visible{outline:3px solid #7189ed;outline-offset:3px}
     @media print{body{background:white;color:#111}.topbar,header,.searchbox,.hint,.letters-label,.letters,.pagination,.definition,footer{display:none!important}main{width:100%;margin:0;padding:0}.panel{border:0;box-shadow:none;padding:0}.word{break-inside:avoid;border-color:#ddd}.word-list{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{color:#333}}
-    .topbar{background:#111c3b;color:#e8edff}.topbar-inner{width:min(1080px,100% - 40px);margin:auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+    .topbar{background:#111c3b;color:#e8edff}.topbar-inner{width:min(1080px,100% - 40px);margin:auto;height:62px;display:flex;align-items:center;justify-content:space-between}
     .brand{font-weight:800;letter-spacing:.01em}.brand span{color:#9eafff}.toplink{color:#d8e0ff;text-decoration:none;font-size:.9rem}
-    header{background:linear-gradient(125deg,#17254b,#344b91);color:white;padding:62px 20px 70px}
+    header{background:radial-gradient(circle at 85% 20%,#657bd0 0,transparent 27%),linear-gradient(125deg,#17254b,#344b91);color:white;padding:68px 20px 78px;position:relative;overflow:hidden}
+    header:after{content:"Aa";position:absolute;right:max(4vw,calc((100vw - 1120px)/2));bottom:-58px;font-size:clamp(9rem,20vw,17rem);font-weight:900;letter-spacing:-.1em;color:#ffffff0b;pointer-events:none}.hero{position:relative;z-index:1}
     .hero{width:min(940px,100%);margin:auto}.eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:#b9c8ff;font-weight:800}
     h1{font-size:clamp(2.35rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:14px 0}
     .hero p{color:#e0e7ff;max-width:650px;line-height:1.7;margin:0;font-size:1.04rem}
-    .hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 13px;border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;color:#e8edff;font-size:.84rem}
+    .hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:10px 15px;border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;color:#e8edff;font-size:.84rem;backdrop-filter:blur(8px)}
     main{width:min(940px,100% - 36px);margin:-28px auto 0;position:relative;padding-bottom:58px}
-    .panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 45px #1a2a5510;padding:24px}
+    .panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px #1a2a5514;padding:26px}
     .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
     .panel-head h2{font-size:1.16rem;margin:0;color:#25345d}.count{font-size:.82rem;color:var(--muted);background:#f2f4fa;padding:7px 10px;border-radius:999px;white-space:nowrap}
     .searchbox{display:flex;align-items:center;gap:12px;background:#f8f9fd;border:1px solid #e5e9f2;border-radius:13px;padding:14px 15px}
@@ -35,9 +36,9 @@
     .section-title:after{content:"";height:1px;background:#e8ebf3;flex:1}
     .results-summary{font-size:.83rem;color:#7a849c;margin:-10px 2px 14px;min-height:1.2em}
     .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .word{border:1px solid #e6eaf2;background:white;border-radius:13px;padding:16px;text-align:left;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+    .word{border:1px solid #e6eaf2;background:linear-gradient(145deg,#fff,#fbfcff);border-radius:14px;padding:17px;text-align:left;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
     .word:hover{border-color:#b8c6f7;transform:translateY(-2px);box-shadow:0 8px 20px #1c28500c}
-    .word strong{display:block;font-size:1rem;margin-bottom:5px;color:#26365f}.word small{color:#8791a8}
+    .word strong{display:block;font-size:1.02rem;margin-bottom:6px;color:#26365f}.word small{color:#8791a8}
     .empty{background:#f9faff;border:1px dashed #cfd7e9;border-radius:15px;padding:34px 22px;text-align:center;color:#74809a;line-height:1.65}
     .empty-icon{width:44px;height:44px;margin:0 auto 12px;border-radius:14px;background:#eaf0ff;color:#4059b8;display:grid;place-items:center;font-size:1.3rem;font-weight:800}
     .empty strong{display:block;color:#2c3b63;font-size:1.05rem;margin-bottom:5px}
@@ -65,9 +66,9 @@
   </header>
   <main id="dictionnaire">
     <section class="panel" aria-labelledby="dictionary-title">
-      <div class="panel-head"><h2 id="dictionary-title">Le répertoire alphabétique</h2><span class="count" id="count">0 mot</span></div>
+      <div class="panel-head"><h2 id="dictionary-title">Le répertoire alphabétique</h2><span class="count" id="count" aria-live="polite">7 mots</span></div>
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
-      <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre.</p>
+      <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre. Clique sur une fiche pour découvrir son sens.</p>
       <p class="letters-label">Parcourir l’alphabet</p>
       <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
       <p class="results-summary" id="results-summary" aria-live="polite"></p>
