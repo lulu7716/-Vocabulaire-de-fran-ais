@@ -10,6 +10,8 @@
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202944;background:#f5f7fc;font-synthesis:none;--navy:#17254b;--blue:#4059b8;--muted:#75809a;--line:#e4e8f1}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}
     button,input{font:inherit}button{cursor:pointer}
+    :focus-visible{outline:3px solid #7189ed;outline-offset:3px}
+    @media print{body{background:white;color:#111}.topbar,header,.searchbox,.hint,.letters-label,.letters,.pagination,.definition,footer{display:none!important}main{width:100%;margin:0;padding:0}.panel{border:0;box-shadow:none;padding:0}.word{break-inside:avoid;border-color:#ddd}.word-list{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{color:#333}}
     .topbar{background:#111c3b;color:#e8edff}.topbar-inner{width:min(1080px,100% - 40px);margin:auto;height:58px;display:flex;align-items:center;justify-content:space-between}
     .brand{font-weight:800;letter-spacing:.01em}.brand span{color:#9eafff}.toplink{color:#d8e0ff;text-decoration:none;font-size:.9rem}
     header{background:linear-gradient(125deg,#17254b,#344b91);color:white;padding:62px 20px 70px}
@@ -31,7 +33,8 @@
     .letters button:disabled{opacity:.35;cursor:not-allowed;background:#f7f8fb}
     .section-title{display:flex;align-items:center;gap:12px;margin:25px 0 12px;color:#78839e;font-size:.76rem;font-weight:850;letter-spacing:.14em}
     .section-title:after{content:"";height:1px;background:#e8ebf3;flex:1}
-    .results-summary{font-size:.83rem;color:#7a849c;margin:-10px 2px 14px;min-height:1.2em}\n    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .results-summary{font-size:.83rem;color:#7a849c;margin:-10px 2px 14px;min-height:1.2em}
+    .word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .word{border:1px solid #e6eaf2;background:white;border-radius:13px;padding:16px;text-align:left;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
     .word:hover{border-color:#b8c6f7;transform:translateY(-2px);box-shadow:0 8px 20px #1c28500c}
     .word strong{display:block;font-size:1rem;margin-bottom:5px;color:#26365f}.word small{color:#8791a8}
@@ -71,7 +74,7 @@
       <section id="results" aria-live="polite"></section>
       <nav class="pagination" id="pagination" aria-label="Navigation entre les pages">
         <button class="page-btn" id="previous" type="button" disabled><span aria-hidden="true">←</span><span class="btn-label">Précédent</span></button>
-        <span class="page-status" id="page-status">Page 0 / 0</span>
+        <span class="page-status" id="page-status" aria-live="polite">Page 0 / 0</span>
         <button class="page-btn" id="next" type="button" disabled><span class="btn-label">Suivant</span><span aria-hidden="true">→</span></button>
       </nav>
       <section class="definition" id="definition" aria-live="polite">
@@ -94,7 +97,8 @@
     const search = document.querySelector("#search");
     const letters = document.querySelector("#letters");
     const results = document.querySelector("#results");
-    const count = document.querySelector("#count");\n    const resultsSummary = document.querySelector("#results-summary");
+    const count = document.querySelector("#count");
+    const resultsSummary = document.querySelector("#results-summary");
     const previous = document.querySelector("#previous");
     const next = document.querySelector("#next");
     const pageStatus = document.querySelector("#page-status");
@@ -211,8 +215,16 @@
       next.disabled = currentPage >= totalPages || totalPages === 0;
     }
 
-    previous.addEventListener("click", () => { if (currentPage > 1) { currentPage--; render(); } });
-    next.addEventListener("click", () => { currentPage++; render(); });
+    function changePage(delta) {
+      const totalPages = Math.ceil(getFilteredWords().length / PAGE_SIZE);
+      const target = currentPage + delta;
+      if (target < 1 || target > totalPages) return;
+      currentPage = target;
+      render();
+      document.querySelector("#results-summary").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    previous.addEventListener("click", () => changePage(-1));
+    next.addEventListener("click", () => changePage(1));
     search.addEventListener("input", () => { currentPage = 1; render(); });
     document.querySelector("#close-definition").addEventListener("click", () => definition.classList.remove("show"));
     document.addEventListener("keydown", event => { if (event.key === "Escape") definition.classList.remove("show"); });
