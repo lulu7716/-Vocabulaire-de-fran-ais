@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "conjugaison.html"
+      - "exercices.html"
       - "redaction.html"
       - "vocabulaire.js"
       - "accueil.js"
@@ -39,7 +40,7 @@ jobs:
           import sys
 
           ROOT = Path(".")
-          pages = ["index.html", "conjugaison.html", "redaction.html"]
+          pages = ["index.html", "conjugaison.html", "exercices.html", "redaction.html"]
           scripts = ["accueil.js", "vocabulaire.js", "exercices.js"]
           errors = []
 
