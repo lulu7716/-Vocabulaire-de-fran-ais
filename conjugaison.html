@@ -32,23 +32,35 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 @media(max-width:620px){.toc{grid-template-columns:1fr}.card{padding:18px}table{font-size:.84rem}th,td{padding:7px}.hero{padding:38px 17px 48px}}
 @media print{body{background:white}.top,.back{display:none}.card{box-shadow:none;break-inside:avoid}main{width:100%;margin:0}.hero{padding:20px}}
 
-.exercise-launch{display:inline-block;cursor:pointer;margin-top:18px;border:0;border-radius:999px;background:#173b70;color:#fff;padding:12px 18px;font-weight:850;text-decoration:none;box-shadow:0 5px 0 #0e294e}.exercise-launch:hover{background:#24558f}.exercise-launch:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
-
-.exercise-overlay[hidden]{display:none}.exercise-overlay{position:fixed;inset:0;z-index:10000;background:rgba(9,24,48,.84);display:flex;align-items:stretch;justify-content:center}
-.exercise-modal{width:100%;height:100%;overflow-y:auto;background:linear-gradient(145deg,#fff8d9,#fff);padding:clamp(18px,4vw,42px)}
-.exercise-modal-head{max-width:900px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:3px solid #ffd629;padding-bottom:15px}
-.exercise-modal-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:5px 0;color:#173b70}.exercise-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:900;color:#98720b}
+.exercise-launch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:0;border-radius:999px;background:#173b70;color:#fff;padding:13px 20px;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 4px 0 #0e294e}
+.exercise-launch:hover{background:#24558f;transform:translateY(-1px)}
+.exercise-launch:focus-visible,.exercise-close:focus-visible,.exercise-actions button:focus-visible,.exercise-option input:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
+.exercise-overlay[hidden]{display:none!important}
+.exercise-overlay{position:fixed;inset:0;z-index:10000;background:rgba(9,24,48,.88);display:flex;align-items:stretch;justify-content:center}
+.exercise-modal{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#fff8d9,#fff);padding:clamp(16px,4vw,42px)}
+.exercise-modal-head{max-width:900px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:3px solid #ffd629;padding-bottom:15px}
+.exercise-modal-head h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:5px 0;color:#173b70}
+.exercise-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:900;color:#98720b}
 .exercise-close{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;background:#173b70;color:white;font-size:2rem;line-height:1;cursor:pointer}
-.exercise-intro,#exercise-content{max-width:900px;margin-left:auto;margin-right:auto}.exercise-intro{line-height:1.65;color:#5d6472}
-.exercise-question{border:1px solid #e6dfc9;border-radius:13px;padding:16px;margin:17px 0;background:#fffdf7}.exercise-question legend{font-weight:850;color:#173b70;padding:0 5px;line-height:1.5}
-.exercise-options{display:grid;gap:9px;margin-top:10px}.exercise-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:#f1f6fc;cursor:pointer}.exercise-option input{width:18px;height:18px;accent-color:#1769aa}
-.exercise-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.exercise-actions button{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:850;cursor:pointer}
-.exercise-correct{background:#1769aa;color:#fff}.exercise-reset{background:#fff0b0;color:#624b08}
-.exercise-wrong{margin:14px 0;padding:15px;border:1px solid #efc66c;border-left:5px solid #d99016;border-radius:12px;background:#fff9e9}.exercise-wrong h3{font-size:1.08rem;color:#8a5700;margin:0 0 8px}
-.exercise-answer{font-weight:850;color:#173b70}.exercise-why{margin-bottom:0;line-height:1.6}.exercise-score{padding:12px;background:#fff0b0;border-radius:10px;font-weight:850;color:#654d08}
+.exercise-intro,#exercise-content{max-width:900px;margin-left:auto;margin-right:auto}
+.exercise-intro{line-height:1.65;color:#5d6472}
+.exercise-question{border:1px solid #e6dfc9;border-radius:13px;padding:16px;margin:17px 0;background:#fffdf7;min-width:0}
+.exercise-question legend{font-weight:850;color:#173b70;padding:0 5px;line-height:1.5}
+.exercise-options{display:grid;gap:9px;margin-top:10px}
+.exercise-option{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;background:#f1f6fc;cursor:pointer}
+.exercise-option input{width:18px;height:18px;flex:0 0 18px;accent-color:#1769aa}
+.exercise-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.exercise-actions button{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:850;cursor:pointer}
+.exercise-correct{background:#1769aa;color:#fff}
+.exercise-reset{background:#fff0b0;color:#624b08}
+.exercise-feedback:empty{display:none}
+.exercise-wrong{margin:14px 0;padding:15px;border:1px solid #efc66c;border-left:5px solid #d99016;border-radius:12px;background:#fff9e9}
+.exercise-wrong h3{font-size:1.08rem;color:#8a5700;margin:0 0 8px}
+.exercise-answer{font-weight:850;color:#173b70}
+.exercise-why{margin-bottom:0;line-height:1.6}
+.exercise-score{padding:12px;background:#fff0b0;border-radius:10px;font-weight:850;color:#654d08}
 .exercise-all-good{padding:15px;background:#eaf8ef;border:1px solid #b9e2c7;border-radius:10px;color:#17633b;font-weight:850}
-.exercise-close:focus-visible,.exercise-actions button:focus-visible,.exercise-option input:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
-@media(max-width:600px){.exercise-actions button{flex:1}.exercise-modal{padding:15px}}
+@media(max-width:600px){.exercise-actions button{flex:1}.exercise-modal{padding:14px}.exercise-question{padding:12px}}
 </style>
 </head>
 <body>
@@ -161,8 +173,8 @@ footer{text-align:center;color:#766d50;padding:0 16px 30px;font-size:.85rem}
 <div class="note"><b>Petit conseil :</b> apprends d’abord les terminaisons, puis entraîne-toi à conjuguer un verbe de chaque groupe. Les progressions peuvent varier selon les classes : suis aussi les leçons et les verbes demandés par ton professeur.</div>
 <a class="back" href="#sommaire">↑ Retour au sommaire</a></section>
 </main>
-<div class="exercise-overlay" id="exercise-overlay" hidden><section class="exercise-modal" role="dialog" aria-modal="true" aria-labelledby="exercise-title"><header class="exercise-modal-head"><div><span class="exercise-kicker">ENTRAÎNEMENT · FRANÇAIS 5e</span><h2 id="exercise-title">✏️ Exercices</h2></div><button class="exercise-close" id="exercise-close" type="button" aria-label="Fermer les exercices" title="Quitter">×</button></header><p class="exercise-intro">Réponds aux deux exercices, puis clique sur « Corriger ». Les bonnes réponses restent en place : seules les erreurs sont affichées et expliquées.</p><div id="exercise-content"></div></section></div>
+<div class="exercise-overlay" id="exercise-overlay" hidden><section class="exercise-modal" role="dialog" aria-modal="true" aria-labelledby="exercise-title" aria-describedby="exercise-help" tabindex="-1"><header class="exercise-modal-head"><div><span class="exercise-kicker">ENTRAÎNEMENT · FRANÇAIS 5e</span><h2 id="exercise-title">✏️ Exercices</h2></div><button class="exercise-close" id="exercise-close" type="button" aria-label="Fermer les exercices">×</button></header><p class="exercise-intro" id="exercise-help">Réponds aux deux exercices, puis clique sur « Corriger ». Seules les réponses fausses seront expliquées.</p><div id="exercise-content"></div></section></div>
 <footer>Fiches de révision de français · Niveau 5e · Pense à vérifier les consignes de ton professeur.</footer>
 
-<script src="exercices-conjugaison.js" defer></script>
+<script src="exercices.js" defer></script>
 </body></html>
