@@ -50,7 +50,7 @@ label.append(input,document.createTextNode(option));choices.append(label);
 field.append(choices);form.append(field);
 });
 const actions=make("div","actions"),correct=make("button","correct","Corriger"),reset=make("button","reset","Recommencer");
-correct.type="button";reset.type="reset";actions.append(correct,reset);
+correct.type="button";reset.type="button";reset.addEventListener("click",()=>{form.reset();feedback.replaceChildren()});actions.append(correct,reset);
 const feedback=make("section","feedback");feedback.setAttribute("aria-live","polite");
 correct.addEventListener("click",()=>{
 feedback.replaceChildren();let right=0;
