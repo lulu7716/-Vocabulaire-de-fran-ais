@@ -70,6 +70,8 @@ jobs:
                   errors.append(f"Fichier manquant : {page}")
                   continue
               source = file.read_text(encoding="utf-8")
+              if "\\\\n" in source:
+                  errors.append(f"{page} : séquence \\n littérale suspecte dans le HTML/CSS")
               audit = Audit()
               audit.feed(source)
               duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
@@ -134,7 +136,7 @@ jobs:
                   print(f"OK : {script} présent et analysé")
 
           if errors:
-              print("\\n".join("ERREUR : " + error for error in errors))
+              print("\n".join("ERREUR : " + error for error in errors))
               sys.exit(1)
           print("Audit HTML terminé : aucun problème détecté.")
           PY
