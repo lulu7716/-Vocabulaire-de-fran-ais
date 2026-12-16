@@ -8,7 +8,7 @@
       { word: "facétieux", definition: "Qui aime faire des plaisanteries et des petites farces ; espiègle." },
       { word: "fourbe", definition: "Qui trompe les autres avec ruse et dissimulation ; déloyal." },
       { word: "fluet", definition: "Très mince, frêle ou de faible épaisseur ; se dit aussi d’une voix peu forte." },
-      { word: "glander", definition: "Ne rien faire ; perdre son temps sans activité particulière. (Familier)" },
+      { word: "glaner", definition: "Ramasser dans un champ ce qui reste après la récolte ; recueillir des informations ou des idées çà et là." },
       { word: "harassant", definition: "Qui provoque une très grande fatigue." },
       { word: "irascible", definition: "Qui se met facilement en colère ; qui a un caractère colérique." },
       { word: "perfide", definition: "Qui trompe ou cherche à nuire en cachant ses véritables intentions." },
