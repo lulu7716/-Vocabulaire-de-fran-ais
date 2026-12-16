@@ -130,7 +130,26 @@
     @media(prefers-reduced-motion:reduce){.welcome-card,.welcome-mascots span{animation:none!important}.welcome-links a{transition:none}}
 
   .minion-joke{display:inline-block;max-width:560px;margin:0 0 14px 4px;padding:10px 15px;border:2px solid #e8c43a;border-radius:16px 16px 16px 4px;background:#fffdf0;color:#174b7a;font-weight:800;font-size:.9rem;line-height:1.45;box-shadow:0 4px 0 #d9b42b55}.minion-joke span{white-space:nowrap}@media(max-width:600px){.minion-joke{font-size:.82rem;padding:9px 11px}}
-</style>
+
+    /* Mascottes originales : formes et couleurs distinctes, animation légère */
+    .mascot-stage{display:flex;align-items:flex-end;gap:clamp(8px,2vw,22px);min-height:174px;margin:0 0 8px;position:relative;isolation:isolate}
+    .mascot{width:clamp(82px,12vw,126px);height:auto;overflow:visible;filter:drop-shadow(0 10px 5px #14264a24);animation:mascot-bob 2.8s ease-in-out infinite}
+    .mascot:nth-child(2){animation-delay:-.8s;transform-origin:50% 100%}
+    .mascot:nth-child(3){animation-delay:-1.5s}
+    .mascot .arm{transform-box:fill-box;transform-origin:top center;animation:mascot-wave 2.4s ease-in-out infinite}
+    .mascot:nth-child(2) .arm{animation-delay:-.5s}
+    .mascot .eye{transform-box:fill-box;transform-origin:center;animation:mascot-blink 4.8s infinite}
+    .mascot-caption{display:inline-flex;align-items:center;gap:8px;max-width:620px;margin:0 0 12px;padding:9px 13px;border:1px solid #ffffff50;border-radius:14px;background:#ffffff16;color:#fff;font-size:.88rem;font-weight:750;line-height:1.45}
+    .mascot-caption strong{color:#ffe27a}
+    .gag-strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .gag-chip{padding:7px 10px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff12;color:#f5f7ff;font-size:.78rem;font-weight:700}
+    @keyframes mascot-bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    @keyframes mascot-wave{0%,100%{rotate:0deg}35%{rotate:-24deg}65%{rotate:12deg}}
+    @keyframes mascot-blink{0%,44%,48%,100%{scale:1 1}46%{scale:1 .08}}
+    @media(max-width:600px){.mascot-stage{min-height:130px;gap:5px}.mascot{width:29vw;max-width:100px}.mascot-caption{font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){.mascot,.mascot .arm,.mascot .eye{animation:none!important}}
+
+  </style>
 </head>
 <body>
   <section class="welcome-overlay" id="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-description">
@@ -152,10 +171,51 @@
   <div class="topbar"><div class="topbar-inner"><div class="brand">🍌 MON <span>RÉPERTOIRE</span></div><nav style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><a class="toplink" href="#tutoriel">📘 Tutoriel</a><a class="toplink" href="conjugaison.html">📚 Conjugaison</a><a class="toplink" href="redaction.html">✍️ Rédaction</a></nav></div></div>
   <header>
     <div class="hero">
-      <div class="minion-buddies" aria-hidden="true"><span class="minion minion-one"><i></i></span><span class="minion minion-two"><i></i></span><span class="minion minion-two minion-third"><i></i></span><span class="banana">🍌</span></div><div class="minion-joke" role="note"><span aria-hidden="true">💬</span> « BAZOOKA ! … Euh, BANANA ! J’ai confondu mon goûter avec mon vocabulaire ! » <span aria-hidden="true">🍌</span></div>
-      <div class="eyebrow">Français · Vocabulaire version Minions</div>
+      <div class="mascot-stage" aria-label="Trois petites créatures originales font les clowns autour des lettres">
+        <svg class="mascot" viewBox="0 0 130 150" role="img" aria-label="Pico, petite créature jaune en forme de poire">
+          <defs><linearGradient id="picoBody" x1="0" x2="1"><stop stop-color="#f6ad27"/><stop offset=".48" stop-color="#ffe56c"/><stop offset="1" stop-color="#e78b1c"/></linearGradient></defs>
+          <path d="M66 20 C48 20 48 39 38 51 C22 69 25 111 42 127 C53 138 82 139 94 125 C109 108 105 72 91 53 C80 38 84 20 66 20Z" fill="url(#picoBody)" stroke="#9c5d19" stroke-width="3"/>
+          <path d="M54 23 Q46 4 63 10 Q68 -1 79 12 Q92 8 86 27" fill="#6c4acb" stroke="#48318e" stroke-width="3"/>
+          <ellipse cx="57" cy="68" rx="13" ry="16" fill="#fff"/><ellipse cx="82" cy="68" rx="13" ry="16" fill="#fff"/>
+          <g class="eye"><circle cx="60" cy="71" r="6" fill="#263653"/><circle cx="85" cy="71" r="6" fill="#263653"/></g>
+          <path d="M60 91 Q70 103 83 90" fill="none" stroke="#633b26" stroke-width="4" stroke-linecap="round"/>
+          <path class="arm" d="M37 82 Q17 72 13 54" fill="none" stroke="#c77b24" stroke-width="9" stroke-linecap="round"/>
+          <path d="M13 54 l-7 -8 M13 54 l9 -5" stroke="#c77b24" stroke-width="5" stroke-linecap="round"/>
+          <path d="M47 127 L42 143 M86 127 L91 143" stroke="#6b4c37" stroke-width="8" stroke-linecap="round"/>
+          <path d="M48 113 Q65 120 88 112" fill="none" stroke="#fff4c4" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <svg class="mascot" viewBox="0 0 130 150" role="img" aria-label="Bloop, petite créature bleue ronde avec une antenne">
+          <path d="M66 29 C36 20 17 43 21 78 C23 111 40 132 66 132 C94 132 111 108 109 76 C108 44 91 24 66 29Z" fill="#48b8d5" stroke="#176c91" stroke-width="4"/>
+          <path d="M65 31 Q54 12 70 7 Q83 5 79 22" fill="none" stroke="#176c91" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="80" cy="9" r="8" fill="#ff8d72" stroke="#a94e4a" stroke-width="3"/>
+          <ellipse cx="52" cy="69" rx="12" ry="15" fill="#fff"/><ellipse cx="82" cy="69" rx="12" ry="15" fill="#fff"/>
+          <g class="eye"><circle cx="55" cy="72" r="5" fill="#193b5a"/><circle cx="85" cy="72" r="5" fill="#193b5a"/></g>
+          <path d="M53 94 Q68 108 85 92" fill="none" stroke="#174c66" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="39" cy="87" r="4" fill="#f18d91"/><circle cx="96" cy="87" r="4" fill="#f18d91"/>
+          <path class="arm" d="M25 82 Q7 88 9 105" fill="none" stroke="#278eae" stroke-width="9" stroke-linecap="round"/>
+          <path d="M48 130 L42 144 M85 130 L92 144" stroke="#176c91" stroke-width="8" stroke-linecap="round"/>
+          <path d="M39 113 Q66 124 94 112" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <svg class="mascot" viewBox="0 0 130 150" role="img" aria-label="Zigzag, petite créature corail en forme d’étoile">
+          <path d="M65 16 L79 43 L108 35 L99 65 L120 86 L91 98 L91 128 L64 113 L38 130 L37 100 L9 88 L31 66 L21 38 L51 44Z" fill="#ff8b79" stroke="#a84c55" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M48 22 Q63 4 79 22" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="52" cy="68" rx="10" ry="13" fill="#fff"/><ellipse cx="78" cy="68" rx="10" ry="13" fill="#fff"/>
+          <g class="eye"><circle cx="54" cy="70" r="5" fill="#3a3456"/><circle cx="80" cy="70" r="5" fill="#3a3456"/></g>
+          <path d="M55 91 Q66 99 78 90" fill="none" stroke="#743e4d" stroke-width="4" stroke-linecap="round"/>
+          <path class="arm" d="M28 80 Q11 69 7 54" fill="none" stroke="#c65f65" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 126 L46 142 M82 126 L87 142" stroke="#a84c55" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="minion-joke" role="note"><span aria-hidden="true">💬</span> « BAZOOKA ! … Euh, BANANA ! J’ai confondu mon goûter avec mon vocabulaire ! » <span aria-hidden="true">🍌</span></div>
+      <div class="mascot-caption"><strong>Le trio des gaffeurs :</strong> ils révisent le français… à leur façon.</div>
+      <div class="gag-strip" aria-label="Petites blagues des mascottes">
+        <span class="gag-chip">« Alambiqué ? Même ma phrase a besoin d’un GPS. »</span>
+        <span class="gag-chip">« J’ai glané trois miettes. Récolte record ! »</span>
+        <span class="gag-chip">« Faire du zèle ? J’ai rangé mes crayons par ordre alphabétique… deux fois. »</span>
+      </div>
+      <div class="eyebrow">Français · Le vocabulaire en mode cartoon</div>
       <h1>Banana… et des mots !</h1>
-      <p>Les Minions t’aident à enrichir ton vocabulaire ! Retrouve facilement tes mots de français, cherche leur définition et progresse à ton rythme. Tout est rangé par ordre alphabétique.</p>
+      <p>Nos petites créatures t’aident à enrichir ton vocabulaire ! Retrouve facilement tes mots de français, cherche leur définition et progresse à ton rythme. Tout est rangé par ordre alphabétique.</p>
       <div class="hero-note"><span aria-hidden="true">🍌</span> Le dictionnaire le plus rigolo du collège !</div>
       <p style="margin-top:18px"><a class="hero-note" href="#tutoriel" style="text-decoration:none">📘 Voir le tutoriel d’utilisation ↓</a></p>
     </div>
