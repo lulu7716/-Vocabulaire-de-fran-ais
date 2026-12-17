@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://okevhmzimpnwbxlcmeve.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#ffd629">
   <meta name="description" content="Un répertoire personnel de vocabulaire français, classé par ordre alphabétique.">
@@ -109,6 +109,25 @@
 
 
   
+
+    .add-word-area{margin:0 0 22px}
+    .add-word-toggle{border:0;border-radius:11px;padding:11px 16px;background:#1769aa;color:#fff;font-weight:800;box-shadow:0 4px 0 #104b7a}
+    .add-word-toggle:hover{background:#125b96}
+    .add-word-form{margin-top:13px;padding:18px;border:1px solid #e8d58b;border-radius:15px;background:#fffdf2;display:grid;gap:9px}
+    .add-word-form[hidden]{display:none}
+    .add-word-form h3{margin:0 0 4px;color:#173b70;font-size:1.05rem}
+    .add-word-form label{font-size:.88rem;font-weight:800;color:#29466b}
+    .add-word-form input,.add-word-form textarea{width:100%;border:1px solid #e3d59f;border-radius:9px;padding:11px;background:white;color:#202944;font:inherit}
+    .add-word-form textarea{resize:vertical;min-height:84px}
+    .add-word-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:5px}
+    .add-word-submit,.add-word-cancel{border:0;border-radius:9px;padding:10px 14px;font-weight:800}
+    .add-word-submit{background:#1769aa;color:white}
+    .add-word-submit:disabled{opacity:.55;cursor:wait}
+    .add-word-cancel{background:#edf0f6;color:#34456f}
+    .add-word-status{min-height:1.3em;margin:2px 0 0;font-size:.88rem;font-weight:700;color:#17633b}
+    .add-word-status.error{color:#a12c2c}
+    .add-word-note{margin:0;color:#7a849c;font-size:.78rem;line-height:1.5}
+
     /* Introduction courte : menu d'accès direct, sans défilement */
     .welcome-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:#10254bdc;backdrop-filter:blur(7px)}
     .welcome-overlay[hidden]{display:none}
@@ -176,6 +195,22 @@
       <div class="panel-head"><h2 id="dictionary-title" tabindex="-1">Le répertoire alphabétique</h2><span class="count" id="count" aria-live="polite">14 mots</span></div>
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
       <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre. Clique sur une fiche pour découvrir son sens.</p>
+      <div class="add-word-area">
+        <button class="add-word-toggle" id="toggle-add-word" type="button" aria-expanded="false" aria-controls="add-word-form">＋ Ajouter un mot</button>
+        <form class="add-word-form" id="add-word-form" hidden>
+          <h3>Ajouter un mot au répertoire</h3>
+          <label for="new-word">Mot</label>
+          <input id="new-word" name="word" type="text" maxlength="80" required placeholder="Ex. : persévérant" autocomplete="off">
+          <label for="new-definition">Définition</label>
+          <textarea id="new-definition" name="definition" maxlength="400" rows="3" required placeholder="Écris la définition du mot…"></textarea>
+          <div class="add-word-actions">
+            <button class="add-word-submit" id="submit-new-word" type="submit">Envoyer le mot</button>
+            <button class="add-word-cancel" id="cancel-add-word" type="button">Annuler</button>
+          </div>
+          <p class="add-word-status" id="add-word-status" role="status" aria-live="polite"></p>
+          <p class="add-word-note">Les mots envoyés sont partagés avec les autres visiteurs. Écris une définition correcte et respectueuse.</p>
+        </form>
+      </div>
       <p class="letters-label">Parcourir l’alphabet</p>
       <nav class="letters" id="letters" aria-label="Filtrer par première lettre"></nav>
       <p class="results-summary" id="results-summary" aria-live="polite"></p>
