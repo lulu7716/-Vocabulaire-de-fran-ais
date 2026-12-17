@@ -140,15 +140,15 @@
     .welcome-mascots span:nth-child(2){animation-delay:.2s}.welcome-mascots span:nth-child(3){animation-delay:.4s}
     .welcome-card h1{margin:8px 0;font-size:clamp(1.55rem,5vw,2.2rem);line-height:1.12;letter-spacing:-.03em;color:#173b70}
     .welcome-card>p{margin:0 auto 18px;max-width:390px;color:#4f5360;line-height:1.5;font-size:.95rem}
-    .welcome-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-    .welcome-links a{display:grid;place-items:center;min-height:66px;padding:10px 7px;border-radius:13px;background:#173b70;color:#fff;text-decoration:none;font-size:.88rem;font-weight:850;box-shadow:0 4px 0 #10294f;transition:transform .15s,background .15s}
+    .welcome-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:390px;margin:0 auto}
+    .welcome-links a{display:grid;place-items:center;min-height:76px;padding:12px 9px;border-radius:14px;background:#173b70;color:#fff;text-decoration:none;font-size:.9rem;font-weight:850;line-height:1.35;box-shadow:0 4px 0 #10294f;transition:transform .15s,background .15s}
     .welcome-links a:hover{background:#24558f;transform:translateY(-2px)}
     .welcome-skip{margin-top:19px;border:0;border-radius:999px;padding:10px 17px;background:#ffd629;color:#173b70;font-weight:900}
     .welcome-card .welcome-timer{margin:10px 0 0;color:#7a704f;font-size:.75rem}
     body.intro-open{overflow:hidden}
     @keyframes welcome-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes welcome-float{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
-    @media(max-width:480px){.welcome-links{grid-template-columns:1fr}.welcome-links a{min-height:48px}.welcome-mascots span{width:55px;height:55px}}
+    @media(max-width:480px){.welcome-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.welcome-links a{min-height:66px;padding:9px 5px;font-size:.78rem}.welcome-mascots span{width:55px;height:55px}}
     @media(prefers-reduced-motion:reduce){.welcome-card,.welcome-mascots span{animation:none!important}.welcome-links a{transition:none}}
 
   .minion-joke{display:inline-block;max-width:560px;margin:0 0 14px 4px;padding:10px 15px;border:2px solid #e8c43a;border-radius:16px 16px 16px 4px;background:#fffdf0;color:#174b7a;font-weight:800;font-size:.9rem;line-height:1.45;box-shadow:0 4px 0 #d9b42b55}.minion-joke span{white-space:nowrap}@media(max-width:600px){.minion-joke{font-size:.82rem;padding:9px 11px}}
@@ -163,7 +163,7 @@
       <p id="welcome-description">Vocabulaire et conjugaison : tout ton français au même endroit.</p>
       <nav class="welcome-links" aria-label="Accès rapide aux rubriques">
         <a href="#dictionnaire" data-enter>📖 Répertoire</a>
-        <a href="conjugaison.html" data-enter>🔤 Conjugaison</a>
+        <a href="conjugaison.html" data-enter>🔤 Conjugaison · S’entraîner</a>
       </nav>
       <button class="welcome-skip" id="welcome-skip" type="button">Passer l’introduction →</button>
       <p class="welcome-timer">L’introduction se ferme toute seule.</p>
