@@ -111,6 +111,8 @@
   
 
     .add-word-area{margin:0 0 22px}
+    .shared-words-status{margin:0 0 8px;min-height:0;color:#a12c2c;font-size:.86rem;font-weight:700}
+    .shared-words-status:empty{display:none}
     .add-word-toggle{border:0;border-radius:11px;padding:11px 16px;background:#1769aa;color:#fff;font-weight:800;box-shadow:0 4px 0 #104b7a}
     .add-word-toggle:hover{background:#125b96}
     .add-word-form{margin-top:13px;padding:18px;border:1px solid #e8d58b;border-radius:15px;background:#fffdf2;display:grid;gap:9px}
@@ -196,6 +198,7 @@
       <label class="searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un mot ou une définition…" autocomplete="off"></label>
       <p class="hint">Tape un mot, cherche dans les définitions ou sélectionne une lettre. Clique sur une fiche pour découvrir son sens.</p>
       <div class="add-word-area">
+        <p class="shared-words-status" id="shared-words-status" role="status" aria-live="polite"></p>
         <button class="add-word-toggle" id="toggle-add-word" type="button" aria-expanded="false" aria-controls="add-word-form">＋ Ajouter un mot</button>
         <form class="add-word-form" id="add-word-form" hidden>
           <h3>Ajouter un mot au répertoire</h3>
