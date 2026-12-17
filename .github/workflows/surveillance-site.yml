@@ -7,7 +7,6 @@ on:
       - "index.html"
       - "conjugaison.html"
       - "exercices.html"
-      - "redaction.html"
       - "vocabulaire.js"
       - "accueil.js"
       - "vercel.json"
@@ -40,7 +39,7 @@ jobs:
           import sys
 
           ROOT = Path(".")
-          pages = ["index.html", "conjugaison.html", "exercices.html", "redaction.html"]
+          pages = ["index.html", "conjugaison.html", "exercices.html"]
           scripts = ["accueil.js", "vocabulaire.js", "exercices.js"]
           errors = []
 
@@ -113,14 +112,15 @@ jobs:
                   for required in ("content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"):
                       if required not in security:
                           errors.append(f"Vercel : en-tête de sécurité absent : {required}")
-                  if "connect-src 'none'" not in security.get("content-security-policy", ""):
-                      errors.append("Vercel : la CSP doit bloquer les connexions réseau")
+                  required_connect = "connect-src 'self' https://okevhmzimpnwbxlcmeve.supabase.co"
+                  if required_connect not in security.get("content-security-policy", ""):
+                      errors.append("Vercel : la connexion doit être limitée à Supabase pour le répertoire partagé")
               except (ValueError, KeyError, TypeError, IndexError) as error:
                   errors.append(f"Configuration Vercel invalide : {error}")
 
           forbidden_patterns = (
               "innerHTML", "outerHTML", "insertAdjacentHTML", "eval(",
-              "new Function", "fetch(", "XMLHttpRequest", "WebSocket",
+              "new Function", "XMLHttpRequest", "WebSocket",
               "EventSource", "localStorage", "sessionStorage",
               "document.cookie", "postMessage(", "sendBeacon(", "window.open("
           )
@@ -133,6 +133,12 @@ jobs:
                   for pattern in forbidden_patterns:
                       if pattern.lower() in source.lower():
                           errors.append(f"{script} : motif à examiner : {pattern}")
+                  if "fetch(" in source:
+                      expected_endpoint = 'const SUPABASE_URL = "https://okevhmzimpnwbxlcmeve.supabase.co";'
+                      if script != "vocabulaire.js" or source.count("fetch(") != 2 or expected_endpoint not in source:
+                          errors.append(f"{script} : requête réseau non prévue ou non limitée à Supabase")
+                      if 'Authorization: "Bearer " + SUPABASE_KEY' in source:
+                          errors.append(f"{script} : en-tête d'authentification incompatible avec la clé publishable")
                   print(f"OK : {script} présent et analysé")
 
           if errors:
