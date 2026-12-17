@@ -42,7 +42,8 @@
       const original = String(value ?? "");
       const cleaned = original.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"})[c]).replace(/[^a-z0-9]+/g," ").trim();
       const tokens = new Set(cleaned.split(/\s+/).filter(Boolean));
-      return Array.from(blockedTerms).some(term=>tokens.has(term)) || blockedPhrases.some(phrase=>cleaned.includes(phrase)) || /(https?:\/\/|www\.|<\s*script|<\/?\s*[a-z][^>]*>|javascript:|data:text\/html)/i.test(original);
+      const compactTokens = new Set(original.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"})[c]).replace(/[^a-z0-9\s]/g,"").split(/\s+/).filter(Boolean));
+      return Array.from(blockedTerms).some(term=>tokens.has(term) || compactTokens.has(term)) || blockedPhrases.some(phrase=>cleaned.includes(phrase)) || /(https?:\/\/|www\.|<\s*script|<\/?\s*[a-z][^>]*>|javascript:|data:text\/html)/i.test(original);
     }
     const fetchWithTimeout = (url, options = {}, timeoutMs = 10000) => {
       const controller = new AbortController();
