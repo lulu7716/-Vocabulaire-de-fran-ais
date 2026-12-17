@@ -33,7 +33,13 @@
     let activeLetter = "";
     let currentPage = 1;
 
-    const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
+    const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr-FR");
+    const wordPattern = /^[\p{L}][\p{L}\p{M} ’'-]*$/u;
+    const fetchWithTimeout = (url, options = {}, timeoutMs = 10000) => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal }).finally(() => window.clearTimeout(timer));
+    };
     const sortedWords = () => [...vocabulary].sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
 
     function getFilteredWords() {
@@ -163,6 +169,8 @@
     const addWordStatus = document.querySelector("#add-word-status");
     const sharedWordsStatus = document.querySelector("#shared-words-status");
     const submitNewWord = document.querySelector("#submit-new-word");
+    const addWordNote = document.querySelector(".add-word-note");
+    if (addWordNote) addWordNote.textContent = "Les mots proposés sont vérifiés avant d’être publiés. Merci de proposer un mot et une définition corrects et respectueux.";
 
     addWordToggle.addEventListener("click", () => {
       addWordForm.hidden = !addWordForm.hidden;
@@ -179,18 +187,24 @@
 
     async function loadSharedWords() {
       try {
-        const response = await fetch(SUPABASE_URL + "/rest/v1/vocabulary_words?select=word,definition&order=word.asc", {
-          headers: { apikey: SUPABASE_KEY }
+        const response = await fetchWithTimeout(SUPABASE_URL + "/rest/v1/vocabulary_words?select=word,definition&approved=eq.true&order=word.asc", {
+          headers: { apikey: SUPABASE_KEY, Accept: "application/json" },
+          cache: "no-store"
         });
         if (!response.ok) throw new Error("Chargement impossible");
         const sharedWords = await response.json();
+        if (!Array.isArray(sharedWords)) throw new Error("Réponse invalide");
         sharedWords.forEach(item => {
+          if (!item || typeof item.word !== "string" || typeof item.definition !== "string") return;
           const key = normalize(item.word);
-          if (!vocabulary.some(existing => normalize(existing.word) === key)) vocabulary.push(item);
+          if (!vocabulary.some(existing => normalize(existing.word) === key)) {
+            vocabulary.push({ word: item.word, definition: item.definition });
+          }
         });
+        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
         render();
       } catch (error) {
-        sharedWordsStatus.textContent = "Impossible de charger les mots partagés pour le moment. Vérifie ta connexion et réessaie plus tard.";
+        sharedWordsStatus.textContent = "Impossible de charger les mots partagés pour le moment. Le répertoire local reste disponible.";
         sharedWordsStatus.classList.add("error");
       }
     }
@@ -200,13 +214,19 @@
       const word = document.querySelector("#new-word").value.trim();
       const wordDefinition = document.querySelector("#new-definition").value.trim();
       addWordStatus.classList.remove("error");
+
       if (!word || !wordDefinition) {
         addWordStatus.textContent = "Complète les deux champs avant d’envoyer.";
         addWordStatus.classList.add("error");
         return;
       }
-      if (word.length > 80 || wordDefinition.length > 400) {
-        addWordStatus.textContent = "Le mot ou la définition est trop long.";
+      if (!wordPattern.test(word) || word.length > 80) {
+        addWordStatus.textContent = "Le mot doit commencer par une lettre et ne contenir que des lettres, espaces, apostrophes ou traits d’union (80 caractères maximum).";
+        addWordStatus.classList.add("error");
+        return;
+      }
+      if (wordDefinition.length > 400) {
+        addWordStatus.textContent = "La définition est trop longue (400 caractères maximum).";
         addWordStatus.classList.add("error");
         return;
       }
@@ -218,33 +238,34 @@
 
       submitNewWord.disabled = true;
       submitNewWord.textContent = "Envoi…";
-      addWordStatus.textContent = "Enregistrement du mot…";
+      addWordStatus.textContent = "Envoi de ta proposition…";
       try {
-        const response = await fetch(SUPABASE_URL + "/rest/v1/vocabulary_words", {
+        const response = await fetchWithTimeout(SUPABASE_URL + "/rest/v1/vocabulary_words", {
           method: "POST",
           headers: {
             apikey: SUPABASE_KEY,
             "Content-Type": "application/json",
-            Prefer: "return=representation"
+            Prefer: "return=minimal"
           },
           body: JSON.stringify({ word, definition: wordDefinition })
         });
-        if (response.status === 409) throw new Error("Ce mot existe déjà dans le répertoire.");
-        if (!response.ok) throw new Error("L’envoi n’a pas fonctionné. Réessaie dans un instant.");
-        const saved = await response.json();
-        const newItem = saved[0] || { word, definition: wordDefinition };
-        vocabulary.push(newItem);
-        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
-        search.value = "";
-        activeLetter = "";
-        currentPage = 1;
-        render();
+        if (response.status === 409) {
+          throw new Error("Ce mot existe déjà ou a déjà été proposé.");
+        }
+        if (!response.ok) {
+          if (response.status === 400) throw new Error("La proposition n’a pas pu être enregistrée. Vérifie le mot et sa définition.");
+          if (response.status === 429) throw new Error("Trop de demandes pour le moment. Réessaie plus tard.");
+          throw new Error("L’envoi n’a pas fonctionné. Réessaie dans un instant.");
+        }
+
         addWordForm.reset();
-        addWordStatus.textContent = "Mot ajouté ! Il est maintenant visible par tous les visiteurs. 🍌";
+        addWordStatus.textContent = "Proposition bien reçue ! Elle sera visible par tous après validation. 🍌";
         addWordForm.hidden = false;
         addWordToggle.setAttribute("aria-expanded", "true");
       } catch (error) {
-        addWordStatus.textContent = error.message || "Une erreur est survenue. Réessaie.";
+        addWordStatus.textContent = error.name === "AbortError"
+          ? "La demande a pris trop de temps. Vérifie ta connexion puis réessaie."
+          : (error.message || "Une erreur est survenue. Réessaie.");
         addWordStatus.classList.add("error");
       } finally {
         submitNewWord.disabled = false;
