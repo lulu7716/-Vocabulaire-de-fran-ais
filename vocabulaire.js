@@ -1,5 +1,5 @@
 // Répertoire de vocabulaire : les mots sont triés automatiquement.
-// Les propositions publiques restent invisibles jusqu’à leur validation dans Supabase.
+// Les propositions acceptées par les filtres sont publiées immédiatement.
     // Format : { word: "mot", nature: "nom", definition: "sens du mot", example: "phrase d'exemple" }
     const vocabulary = [
       { word: "acariâtre", definition: "Qui a un caractère désagréable et se montre souvent de mauvaise humeur." },
@@ -180,7 +180,7 @@
     const sharedWordsStatus = document.querySelector("#shared-words-status");
     const submitNewWord = document.querySelector("#submit-new-word");
     const addWordNote = document.querySelector(".add-word-note");
-    if (addWordNote) addWordNote.textContent = "Les mots proposés sont vérifiés avant d’être publiés. Merci de proposer un mot et une définition corrects et respectueux.";
+    if (addWordNote) addWordNote.textContent = "Le mot est enregistré et publié immédiatement après vérification automatique. Les contenus malveillants, insultes, liens et codes sont refusés.";
 
     addWordToggle.addEventListener("click", () => {
       addWordForm.hidden = !addWordForm.hidden;
@@ -262,7 +262,7 @@
             "Content-Type": "application/json",
             Prefer: "return=minimal"
           },
-          body: JSON.stringify({ word, definition: wordDefinition })
+          body: JSON.stringify({ word, definition: wordDefinition, approved: true })
         });
         if (response.status === 409) {
           throw new Error("Ce mot existe déjà ou a déjà été proposé.");
@@ -274,7 +274,13 @@
         }
 
         addWordForm.reset();
-        addWordStatus.textContent = "Mot enregistré ! Il est sauvegardé et sera publié après validation. 🍌";
+        vocabulary.push({ word, definition: wordDefinition });
+        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
+        currentPage = 1;
+        activeLetter = "";
+        search.value = "";
+        render();
+        addWordStatus.textContent = "Mot enregistré et publié immédiatement ! 🍌";
         addWordForm.hidden = false;
         addWordToggle.setAttribute("aria-expanded", "true");
       } catch (error) {
