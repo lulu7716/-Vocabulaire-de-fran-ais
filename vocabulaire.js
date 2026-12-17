@@ -91,7 +91,7 @@
         const message = document.createElement("span");
         message.textContent = vocabulary.length
           ? "Essaie une autre recherche ou sélectionne une autre lettre."
-          : "Il n’y a pas encore de mots. Quand tu me donneras ta liste et tes définitions, je les ajouterai ici et ils seront classés automatiquement.";
+          : "Il n’y a pas encore de mots dans cette rubrique. Utilise le bouton « Ajouter un mot » pour commencer.";
         empty.append(icon,title,message);
         if (vocabulary.length && (search.value.trim() || activeLetter)) {
           const reset = document.createElement("button");
@@ -161,6 +161,7 @@
     const addWordToggle = document.querySelector("#toggle-add-word");
     const addWordForm = document.querySelector("#add-word-form");
     const addWordStatus = document.querySelector("#add-word-status");
+    const sharedWordsStatus = document.querySelector("#shared-words-status");
     const submitNewWord = document.querySelector("#submit-new-word");
 
     addWordToggle.addEventListener("click", () => {
@@ -179,7 +180,7 @@
     async function loadSharedWords() {
       try {
         const response = await fetch(SUPABASE_URL + "/rest/v1/vocabulary_words?select=word,definition&order=word.asc", {
-          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+          headers: { apikey: SUPABASE_KEY }
         });
         if (!response.ok) throw new Error("Chargement impossible");
         const sharedWords = await response.json();
@@ -189,8 +190,8 @@
         });
         render();
       } catch (error) {
-        addWordStatus.textContent = "Le répertoire partagé est momentanément indisponible. Réessaie plus tard.";
-        addWordStatus.classList.add("error");
+        sharedWordsStatus.textContent = "Impossible de charger les mots partagés pour le moment. Vérifie ta connexion et réessaie plus tard.";
+        sharedWordsStatus.classList.add("error");
       }
     }
 
@@ -223,7 +224,6 @@
           method: "POST",
           headers: {
             apikey: SUPABASE_KEY,
-            Authorization: "Bearer " + SUPABASE_KEY,
             "Content-Type": "application/json",
             Prefer: "return=representation"
           },
