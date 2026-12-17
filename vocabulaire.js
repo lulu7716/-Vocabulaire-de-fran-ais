@@ -1,4 +1,5 @@
 // Répertoire de vocabulaire : les mots sont triés automatiquement.
+// Les propositions publiques restent invisibles jusqu’à leur validation dans Supabase.
     // Format : { word: "mot", nature: "nom", definition: "sens du mot", example: "phrase d'exemple" }
     const vocabulary = [
       { word: "acariâtre", definition: "Qui a un caractère désagréable et se montre souvent de mauvaise humeur." },
