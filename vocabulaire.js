@@ -17,6 +17,8 @@
       { word: "écueil", definition: "Obstacle ou difficulté qui risque de faire échouer une action ou un projet." }
     ];
 
+    const SUPABASE_URL = "https://okevhmzimpnwbxlcmeve.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_qcjP0tVFFg0zsKYs1r6jDg_w38gtiVy";
     const PAGE_SIZE = 12;
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     const search = document.querySelector("#search");
@@ -148,5 +150,107 @@
     next.addEventListener("click", () => changePage(1));
     search.addEventListener("input", () => { currentPage = 1; render(); });
     document.querySelector("#close-definition").addEventListener("click", () => definition.classList.remove("show"));
-    document.addEventListener("keydown", event => { if (event.key === "Escape") definition.classList.remove("show"); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        definition.classList.remove("show");
+        addWordForm.hidden = true;
+        addWordToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const addWordToggle = document.querySelector("#toggle-add-word");
+    const addWordForm = document.querySelector("#add-word-form");
+    const addWordStatus = document.querySelector("#add-word-status");
+    const submitNewWord = document.querySelector("#submit-new-word");
+
+    addWordToggle.addEventListener("click", () => {
+      addWordForm.hidden = !addWordForm.hidden;
+      addWordToggle.setAttribute("aria-expanded", String(!addWordForm.hidden));
+      if (!addWordForm.hidden) document.querySelector("#new-word").focus();
+    });
+    document.querySelector("#cancel-add-word").addEventListener("click", () => {
+      addWordForm.reset();
+      addWordForm.hidden = true;
+      addWordToggle.setAttribute("aria-expanded", "false");
+      addWordStatus.textContent = "";
+      addWordStatus.classList.remove("error");
+    });
+
+    async function loadSharedWords() {
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/vocabulary_words?select=word,definition&order=word.asc", {
+          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+        });
+        if (!response.ok) throw new Error("Chargement impossible");
+        const sharedWords = await response.json();
+        sharedWords.forEach(item => {
+          const key = normalize(item.word);
+          if (!vocabulary.some(existing => normalize(existing.word) === key)) vocabulary.push(item);
+        });
+        render();
+      } catch (error) {
+        addWordStatus.textContent = "Le répertoire partagé est momentanément indisponible. Réessaie plus tard.";
+        addWordStatus.classList.add("error");
+      }
+    }
+
+    addWordForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const word = document.querySelector("#new-word").value.trim();
+      const wordDefinition = document.querySelector("#new-definition").value.trim();
+      addWordStatus.classList.remove("error");
+      if (!word || !wordDefinition) {
+        addWordStatus.textContent = "Complète les deux champs avant d’envoyer.";
+        addWordStatus.classList.add("error");
+        return;
+      }
+      if (word.length > 80 || wordDefinition.length > 400) {
+        addWordStatus.textContent = "Le mot ou la définition est trop long.";
+        addWordStatus.classList.add("error");
+        return;
+      }
+      if (vocabulary.some(item => normalize(item.word) === normalize(word))) {
+        addWordStatus.textContent = "Ce mot existe déjà dans le répertoire.";
+        addWordStatus.classList.add("error");
+        return;
+      }
+
+      submitNewWord.disabled = true;
+      submitNewWord.textContent = "Envoi…";
+      addWordStatus.textContent = "Enregistrement du mot…";
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/vocabulary_words", {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: "Bearer " + SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify({ word, definition: wordDefinition })
+        });
+        if (response.status === 409) throw new Error("Ce mot existe déjà dans le répertoire.");
+        if (!response.ok) throw new Error("L’envoi n’a pas fonctionné. Réessaie dans un instant.");
+        const saved = await response.json();
+        const newItem = saved[0] || { word, definition: wordDefinition };
+        vocabulary.push(newItem);
+        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
+        search.value = "";
+        activeLetter = "";
+        currentPage = 1;
+        render();
+        addWordForm.reset();
+        addWordStatus.textContent = "Mot ajouté ! Il est maintenant visible par tous les visiteurs. 🍌";
+        addWordForm.hidden = false;
+        addWordToggle.setAttribute("aria-expanded", "true");
+      } catch (error) {
+        addWordStatus.textContent = error.message || "Une erreur est survenue. Réessaie.";
+        addWordStatus.classList.add("error");
+      } finally {
+        submitNewWord.disabled = false;
+        submitNewWord.textContent = "Envoyer le mot";
+      }
+    });
+
     render();
+    loadSharedWords();
