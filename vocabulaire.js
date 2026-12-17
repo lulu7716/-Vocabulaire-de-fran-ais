@@ -180,7 +180,7 @@
     const sharedWordsStatus = document.querySelector("#shared-words-status");
     const submitNewWord = document.querySelector("#submit-new-word");
     const addWordNote = document.querySelector(".add-word-note");
-    if (addWordNote) addWordNote.textContent = "Le mot est enregistré et publié immédiatement après vérification automatique. Les contenus malveillants, insultes, liens et codes sont refusés.";
+    if (addWordNote) addWordNote.textContent = "Ta proposition sera envoyée par e-mail pour validation. Elle apparaîtra dans le répertoire uniquement après autorisation.";
 
     addWordToggle.addEventListener("click", () => {
       addWordForm.hidden = !addWordForm.hidden;
@@ -255,14 +255,13 @@
       submitNewWord.textContent = "Enregistrement…";
       addWordStatus.textContent = "Envoi de ta proposition…";
       try {
-        const response = await fetchWithTimeout(SUPABASE_URL + "/rest/v1/vocabulary_words", {
+        const response = await fetchWithTimeout(SUPABASE_URL + "/functions/v1/vocabulaire-moderation", {
           method: "POST",
           headers: {
             apikey: SUPABASE_KEY,
-            "Content-Type": "application/json",
-            Prefer: "return=minimal"
+            "Content-Type": "application/json"
           },
-          body: JSON.stringify({ word, definition: wordDefinition, approved: true })
+          body: JSON.stringify({ action: "submit", word, definition: wordDefinition })
         });
         if (response.status === 409) {
           throw new Error("Ce mot existe déjà ou a déjà été proposé.");
@@ -274,13 +273,7 @@
         }
 
         addWordForm.reset();
-        vocabulary.push({ word, definition: wordDefinition });
-        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
-        currentPage = 1;
-        activeLetter = "";
-        search.value = "";
-        render();
-        addWordStatus.textContent = "Mot enregistré et publié immédiatement ! 🍌";
+        addWordStatus.textContent = "Proposition envoyée ! Un e-mail de validation a été envoyé au responsable. Le mot sera publié après autorisation. 🍌";
         addWordForm.hidden = false;
         addWordToggle.setAttribute("aria-expanded", "true");
       } catch (error) {
