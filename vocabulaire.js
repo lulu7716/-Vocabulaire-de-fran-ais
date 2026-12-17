@@ -36,6 +36,14 @@
 
     const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr-FR");
     const wordPattern = /^[\p{L}][\p{L}\p{M} ’'-]*$/u;
+    const blockedTerms = new Set(["merde","putain","connard","connasse","salope","encule","enculer","nique","niquer","fdp","ntm","batard","batarde","bougnoule","gouine","tapette"]);
+    const blockedPhrases = ["va te faire foutre","ferme ta gueule","sale race"];
+    function containsBlockedContent(value) {
+      const original = String(value ?? "");
+      const cleaned = original.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"})[c]).replace(/[^a-z0-9]+/g," ").trim();
+      const tokens = new Set(cleaned.split(/\s+/).filter(Boolean));
+      return Array.from(blockedTerms).some(term=>tokens.has(term)) || blockedPhrases.some(phrase=>cleaned.includes(phrase)) || /(https?:\/\/|www\.|<\s*script|<\/?\s*[a-z][^>]*>|javascript:|data:text\/html)/i.test(original);
+    }
     const fetchWithTimeout = (url, options = {}, timeoutMs = 10000) => {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), timeoutMs);
@@ -226,6 +234,11 @@
         addWordStatus.classList.add("error");
         return;
       }
+      if (containsBlockedContent(word) || containsBlockedContent(wordDefinition)) {
+        addWordStatus.textContent = "Cette proposition contient un terme ou un contenu interdit. Modifie le mot ou sa définition.";
+        addWordStatus.classList.add("error");
+        return;
+      }
       if (wordDefinition.length > 400) {
         addWordStatus.textContent = "La définition est trop longue (400 caractères maximum).";
         addWordStatus.classList.add("error");
@@ -238,7 +251,7 @@
       }
 
       submitNewWord.disabled = true;
-      submitNewWord.textContent = "Envoi…";
+      submitNewWord.textContent = "Enregistrement…";
       addWordStatus.textContent = "Envoi de ta proposition…";
       try {
         const response = await fetchWithTimeout(SUPABASE_URL + "/rest/v1/vocabulary_words", {
@@ -254,13 +267,13 @@
           throw new Error("Ce mot existe déjà ou a déjà été proposé.");
         }
         if (!response.ok) {
-          if (response.status === 400) throw new Error("La proposition n’a pas pu être enregistrée. Vérifie le mot et sa définition.");
+          if (response.status === 400) throw new Error("Cette proposition contient peut-être un terme interdit ou une donnée invalide. Vérifie le mot et sa définition.");
           if (response.status === 429) throw new Error("Trop de demandes pour le moment. Réessaie plus tard.");
           throw new Error("L’envoi n’a pas fonctionné. Réessaie dans un instant.");
         }
 
         addWordForm.reset();
-        addWordStatus.textContent = "Proposition bien reçue ! Elle sera visible par tous après validation. 🍌";
+        addWordStatus.textContent = "Mot enregistré ! Il est sauvegardé et sera publié après validation. 🍌";
         addWordForm.hidden = false;
         addWordToggle.setAttribute("aria-expanded", "true");
       } catch (error) {
@@ -270,7 +283,7 @@
         addWordStatus.classList.add("error");
       } finally {
         submitNewWord.disabled = false;
-        submitNewWord.textContent = "Envoyer le mot";
+        submitNewWord.textContent = "Enregistrer le mot";
       }
     });
 
