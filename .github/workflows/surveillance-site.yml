@@ -135,8 +135,11 @@ jobs:
                           errors.append(f"{script} : motif à examiner : {pattern}")
                   if "fetch(" in source:
                       expected_endpoint = 'const SUPABASE_URL = "https://okevhmzimpnwbxlcmeve.supabase.co";'
-                      if script != "vocabulaire.js" or source.count("fetch(") != 2 or expected_endpoint not in source:
-                          errors.append(f"{script} : requête réseau non prévue ou non limitée à Supabase")
+                      if (script != "vocabulaire.js" or source.count("fetch(") != 1
+                          or source.count("fetchWithTimeout(") != 2 or expected_endpoint not in source):
+                          errors.append(f"{script} : requête réseau non prévue, non temporisée ou non limitée à Supabase")
+                      if "approved=eq.true" not in source or 'Prefer: "return=minimal"' not in source:
+                          errors.append("vocabulaire.js : les propositions doivent rester en attente de validation")
                       if 'Authorization: "Bearer " + SUPABASE_KEY' in source:
                           errors.append(f"{script} : en-tête d'authentification incompatible avec la clé publishable")
                   print(f"OK : {script} présent et analysé")
