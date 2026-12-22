@@ -180,7 +180,7 @@
     const sharedWordsStatus = document.querySelector("#shared-words-status");
     const submitNewWord = document.querySelector("#submit-new-word");
     const addWordNote = document.querySelector(".add-word-note");
-    if (addWordNote) addWordNote.textContent = "Ta proposition sera envoyée par e-mail pour validation. Elle apparaîtra dans le répertoire uniquement après autorisation.";
+    if (addWordNote) addWordNote.textContent = "Les mots acceptés par le filtre sont publiés immédiatement. Évite les insultes, les liens et les contenus inappropriés.";
 
     addWordToggle.addEventListener("click", () => {
       addWordForm.hidden = !addWordForm.hidden;
@@ -272,10 +272,16 @@
           throw new Error("L’envoi n’a pas fonctionné. Réessaie dans un instant.");
         }
 
+        vocabulary.push({ word, definition: wordDefinition });
+        vocabulary.sort((a,b) => a.word.localeCompare(b.word, "fr", { sensitivity:"base" }));
+        currentPage = 1;
+        activeLetter = "";
+        search.value = "";
+        render();
         addWordForm.reset();
-        addWordStatus.textContent = "Proposition envoyée ! Un e-mail de validation a été envoyé au responsable. Le mot sera publié après autorisation. 🍌";
-        addWordForm.hidden = false;
-        addWordToggle.setAttribute("aria-expanded", "true");
+        addWordForm.hidden = true;
+        addWordToggle.setAttribute("aria-expanded", "false");
+        addWordStatus.textContent = "Mot enregistré et publié dans le répertoire ! 🍌";
       } catch (error) {
         addWordStatus.textContent = error.name === "AbortError"
           ? "La demande a pris trop de temps. Vérifie ta connexion puis réessaie."
